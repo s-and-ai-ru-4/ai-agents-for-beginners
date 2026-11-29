@@ -1,0 +1,23 @@
+Input: None
+Error: Request must not be empty.
+------------------------------
+Input: help me
+Handler: support
+Rule: help_keyword
+Result: WRONG RESULT
+------------------------------
+Input: calculate 2 + 3
+Handler: calculator
+Rule: calculate_keyword
+Result: Calculator handler selected.
+------------------------------
+Input: help me calculate
+Handler: support
+Rule: help_keyword
+Result: WRONG RESULT
+------------------------------
+Input: weather today
+Handler: fallback
+Rule: fallback_rule
+Result: Fallback handler selected.
+------------------------------

@@ -408,3 +408,20 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Next Lesson
 
 [Understanding Agentic Design Patterns](../03-agentic-design-patterns/README.md)
+
+
+ 
+
+### Applied Lab: Agent-Component Routing (R17-T047)
+
+This lab demonstrates a simple local request-routing system using explicit intent rules and named handlers.
+
+- Requests containing `help` are routed to the support handler.
+- Requests containing `calculate` are routed to the calculator handler.
+- Unknown requests are routed to the fallback handler.
+- When multiple intents are present, `help` takes priority, and the selected rule is recorded for auditing.
+- Invalid or missing input raises a clear error, while the program continues processing subsequent valid requests.
+
+**Implementation:** [View the lab](./applied-labs/r17-t047/)
+
+This is a deterministic local simulation using Python's standard library. It does not use an external AI model or framework runtime.
