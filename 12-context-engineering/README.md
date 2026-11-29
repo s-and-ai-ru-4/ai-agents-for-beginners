@@ -178,3 +178,36 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to
 ## Next Lesson
 
 [Memory for AI Agents](../13-agent-memory/README.md)
+
+
+## Applied Lab: Prompt-template escaping — R17-T048
+
+This experiment compares three prompt-template configurations using local test fixtures.
+
+- **Basic substitution:** Performs direct variable substitution.
+- **Required validation:** Checks for required variables before rendering.
+- **Strict validation:** Rejects missing and unknown variables and preserves braces inside user-provided values.
+
+### Results
+
+| Configuration | Correct | Accuracy |
+|---|---:|---:|
+| Basic substitution | 3/4 | 75% |
+| Required validation | 3/4 | 75% |
+| Strict validation | 4/4 | 100% |
+
+Strict validation performed best on the controlled fixtures because it enforced the required variable rules and handled literal braces correctly.
+
+This experiment measures template-handling correctness on local fixtures. It does not measure model accuracy, and template validation alone does not prevent prompt injection.
+
+### Run the experiment
+
+```bash
+python3 applied-labs/r17-t048/example.py
+
+### Run tests
+
+From the repository root:
+
+```bash
+python3 -m unittest discover -s 12-context-engineering/applied-labs/r17-t048 -p "test_*.py"

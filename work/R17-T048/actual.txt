@@ -1,0 +1,3 @@
+Basic substitution: 3/4 correct (75%)
+Required validation: 3/4 correct (75%)
+Strict validation: 4/4 correct (100%)
