@@ -1,0 +1,12 @@
+{
+  "action": {
+    "tool": "send_email",
+    "recipient": "student@example.com",
+    "subject": "Meeting update"
+  },
+  "scenarios": [
+    "reordered keys",
+    "modified recipient",
+    "invalid receipt"
+  ]
+}

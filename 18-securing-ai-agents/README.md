@@ -433,3 +433,42 @@ This lesson covers single-receipt signing and hash-chained sequences. The same p
 ## Previous Lesson
 
 [Creating Local AI Agents](../17-creating-local-ai-agents/README.md)
+
+
+
+
+## Applied Lab: R17-T049 — Tamper-Evident Action Receipt
+
+This lab demonstrates how to create and verify a SHA-256 receipt for a small JSON action record.
+
+### Scenarios
+
+- Reordering JSON keys preserves the receipt because the data is serialized with sorted keys.
+- Changing an action argument produces a different digest, causing verification to fail.
+- An invalid receipt is rejected using a fail-closed verification policy.
+
+### Questions and assessment
+
+1. **Do reordered JSON keys change the receipt?** No. Sorted-key serialization produces the same canonical representation. The executable check confirms that verification succeeds.
+2. **What happens when an action argument changes?** The digest changes, so verification rejects the modified action. The executable check confirms that the modified receipt is not accepted.
+3. **Should an invalid receipt be accepted?** No. Verification rejects it. The example uses a fail-closed policy, and the executable check confirms rejection.
+
+### Run the example
+
+From the repository root:
+
+```bash
+python3 18-securing-ai-agents/applied-labs/r17-t049/example.py
+```
+
+### Run tests
+
+```bash
+python3 -m unittest discover -s 18-securing-ai-agents/applied-labs/r17-t049 -p "test_*.py"
+```
+
+### Limitations
+
+This lab uses deterministic JSON serialization with sorted keys and SHA-256 hashing for a local example. It is not a complete RFC 8785 JSON Canonicalization Scheme (JCS) implementation.
+
+A hash alone does not authenticate the creator or prove that an action was executed correctly. It does not replace a digital signature, trusted identity, or policy enforcement.
