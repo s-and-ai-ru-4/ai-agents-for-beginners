@@ -170,3 +170,50 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Next Lesson
 
 [Agentic Protocols](../11-agentic-protocols/README.md)
+
+
+
+## Applied Lab: Local Trace Analyzer (R17-T046)
+
+### Objective
+Analyze local agent trace events grouped by request ID. Report duration, tool-call count, and request status without exposing prompt contents.
+
+### Example
+
+Run the example from the repository root:
+
+```bash
+python3 10-ai-agents-production/applied-labs/r17-t046/example.py
+```
+
+### Input Fixture
+
+The example uses simulated trace events for three requests:
+
+- **Request A:** Successful request with two tool calls.
+- **Request B:** Failed request with one tool call.
+- **Request C:** Incomplete request with one tool call and no ending event.
+
+### Expected Output
+
+```text
+{'request_id': 'A', 'duration_ms': 12, 'tool_calls': 2, 'status': 'success'}
+{'request_id': 'B', 'duration_ms': 7, 'tool_calls': 1, 'status': 'failed'}
+{'request_id': 'C', 'duration_ms': None, 'tool_calls': 1, 'status': 'incomplete'}
+```
+
+### Run the Regression Test
+
+```bash
+python3 -m unittest discover -s 10-ai-agents-production/applied-labs/r17-t046 -p "test_*.py"
+```
+
+The test verifies the expected output for all three requests. If the analyzer returns an incorrect result, the assertion fails.
+
+### Limitations
+
+- Uses simulated local events, not real agent traces.
+- Does not connect to OpenTelemetry or any observability platform.
+- Does not measure actual model latency, token usage, or cloud costs.
+- Prompt contents are not included in the summary report.
+- Missing ending events are reported as incomplete with a `None` duration rather than zero.
