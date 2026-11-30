@@ -1,0 +1,7 @@
+SIMULATION / MOCK — scripted agent, no real model or service.
+MAX_STEPS=3
+[normal] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] matches_expected=True
+[endless] status=budget_exceeded steps=3 trace=['inspect', 'inspect', 'inspect'] tool_calls=['inspect', 'inspect', 'inspect'] matches_expected=True
+[stop_early] status=stopped steps=1 trace=['stop'] tool_calls=[] matches_expected=True
+[exhausted] status=plan_exhausted steps=2 trace=['inspect', 'answer'] tool_calls=['inspect', 'answer'] matches_expected=True
+EXIT_CODE=0

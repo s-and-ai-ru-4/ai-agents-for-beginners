@@ -430,6 +430,38 @@ A runnable version of this example lives in [code-samples/14-langchain-hosted-ag
 
 Code samples for Microsoft Agent Framework can be found in this repository under `xx-python-agent-framework` and `xx-dotnet-agent-framework` files.
 
+## Applied lab R17-T032: bounded agent loop
+
+> **Note (Simulated / Mock Behavior):** [applied-labs/r17-t032/example.py](./applied-labs/r17-t032/example.py) is a scripted, pure-Python simulation using mock tools. It does not call any LLM, cloud service, or external tool, and makes no claims about real hardware, cloud service behavior, or trained-model performance.
+
+This lab demonstrates a bounded agent loop (`MAX_STEPS = 3`) with explicit termination (`"stop"`), budget enforcement (`"budget_exceeded"` without pulling extra items from an endless plan), plan exhaustion (`"plan_exhausted"`), and action/tool-call tracing, compared against a hand-written `EXPECTED_RESULTS` table.
+
+**Prerequisites:** Python 3 standard library only (no extra packages, API keys, or network access).
+
+**Fixtures used (`MAX_STEPS = 3`):**
+- `normal`: `["inspect", "answer", "stop"]`
+- `endless`: `itertools.repeat("inspect")`
+- `stop_early`: `["stop", "inspect", "answer"]`
+- `exhausted`: `["inspect", "answer"]`
+
+**Exact commands:**
+
+```bash
+python3 14-microsoft-agent-framework/applied-labs/r17-t032/example.py
+python3 -m unittest discover -s 14-microsoft-agent-framework/applied-labs/r17-t032 -p "test_*.py" -v
+```
+
+**Exact expected output (`example.py`):**
+
+```text
+SIMULATION / MOCK — scripted agent, no real model or service.
+MAX_STEPS=3
+[normal] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] matches_expected=True
+[endless] status=budget_exceeded steps=3 trace=['inspect', 'inspect', 'inspect'] tool_calls=['inspect', 'inspect', 'inspect'] matches_expected=True
+[stop_early] status=stopped steps=1 trace=['stop'] tool_calls=[] matches_expected=True
+[exhausted] status=plan_exhausted steps=2 trace=['inspect', 'answer'] tool_calls=['inspect', 'answer'] matches_expected=True
+```
+
 ## Got More Questions About Microsoft Agent Framework?
 
 Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.

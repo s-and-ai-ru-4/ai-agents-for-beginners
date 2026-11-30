@@ -1,0 +1,48 @@
+test_comparison_catches_deliberate_off_by_one_and_post_stop_bugs (test_example.BoundedAgentLoopTests.test_comparison_catches_deliberate_off_by_one_and_post_stop_bugs) ... ok
+test_direct_implementation_matches_expected_table_for_all_fixtures (test_example.BoundedAgentLoopTests.test_direct_implementation_matches_expected_table_for_all_fixtures) ... 
+  test_direct_implementation_matches_expected_table_for_all_fixtures (test_example.BoundedAgentLoopTests.test_direct_implementation_matches_expected_table_for_all_fixtures) (fixture='normal') ... FAIL
+test_endless_plan_stops_at_budget_without_extra_pull (test_example.BoundedAgentLoopTests.test_endless_plan_stops_at_budget_without_extra_pull) ... ok
+test_no_tool_called_after_stop (test_example.BoundedAgentLoopTests.test_no_tool_called_after_stop) ... ok
+test_normal_plan_stops_within_budget (test_example.BoundedAgentLoopTests.test_normal_plan_stops_within_budget) ... FAIL
+
+======================================================================
+FAIL: test_direct_implementation_matches_expected_table_for_all_fixtures (test_example.BoundedAgentLoopTests.test_direct_implementation_matches_expected_table_for_all_fixtures) (fixture='normal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yatharthujwal/Documents/ai-agents-for-beginners/14-microsoft-agent-framework/applied-labs/r17-t032/test_example.py", line 70, in test_direct_implementation_matches_expected_table_for_all_fixtures
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: {'sta[21 chars]ps': 3, 'trace': ['inspect', 'answer', 'stop'][33 chars]er']} != {'sta[21 chars]ps': 99, 'trace': ['inspect', 'answer', 'stop'[34 chars]er']}
+  {'status': 'stopped',
+-  'steps': 3,
+?           ^
+
++  'steps': 99,
+?           ^^
+
+   'tool_calls': ['inspect', 'answer'],
+   'trace': ['inspect', 'answer', 'stop']}
+
+======================================================================
+FAIL: test_normal_plan_stops_within_budget (test_example.BoundedAgentLoopTests.test_normal_plan_stops_within_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yatharthujwal/Documents/ai-agents-for-beginners/14-microsoft-agent-framework/applied-labs/r17-t032/test_example.py", line 26, in test_normal_plan_stops_within_budget
+    self.assertEqual(result, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: {'sta[21 chars]ps': 3, 'trace': ['inspect', 'answer', 'stop'][33 chars]er']} != {'sta[21 chars]ps': 99, 'trace': ['inspect', 'answer', 'stop'[34 chars]er']}
+  {'status': 'stopped',
+-  'steps': 3,
+?           ^
+
++  'steps': 99,
+?           ^^
+
+   'tool_calls': ['inspect', 'answer'],
+   'trace': ['inspect', 'answer', 'stop']}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=2)
+EXIT_CODE=1
