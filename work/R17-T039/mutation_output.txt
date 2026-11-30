@@ -1,0 +1,218 @@
+mutation: 'if len(self._items) == self.capacity:' -> 'if len(self._items) == self.capacity - 1:'
+
+FFF.FFFFFF....FE..
+======================================================================
+ERROR: test_capacity_one_keeps_only_newest (test_example.SmallestValidCases.test_capacity_one_keeps_only_newest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 39, in test_capacity_one_keeps_only_newest
+    memory.add("A")
+    ~~~~~~~~~~^^^^^
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/example.py", line 56, in add
+    self._items.pop(0)
+    ~~~~~~~~~~~~~~~^^^
+IndexError: pop from empty list
+
+======================================================================
+FAIL: test_duplicates_are_separate_records (test_example.BoundaryCases.test_duplicates_are_separate_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 65, in test_duplicates_are_separate_records
+    self.assertEqual(fill(["A", "A", "A", "A"]), ["A", "A", "A"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A', 'A'] != ['A', 'A', 'A']
+
+Second list contains 1 additional elements.
+First extra element 2:
+'A'
+
+- ['A', 'A']
++ ['A', 'A', 'A']
+?       +++++
+
+
+======================================================================
+FAIL: test_exactly_three_keeps_all (test_example.BoundaryCases.test_exactly_three_keeps_all)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 47, in test_exactly_three_keeps_all
+    self.assertEqual(fill(["A", "B", "C"]), ["A", "B", "C"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['B', 'C'] != ['A', 'B', 'C']
+
+First differing element 0:
+'B'
+'A'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'C'
+
+- ['B', 'C']
++ ['A', 'B', 'C']
+?  +++++
+
+
+======================================================================
+FAIL: test_fourth_record_drops_only_the_oldest (test_example.BoundaryCases.test_fourth_record_drops_only_the_oldest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 53, in test_fourth_record_drops_only_the_oldest
+    self.assertEqual(len(memory), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_a_b_c_d_retains_b_c_d (test_example.ContractTests.test_a_b_c_d_retains_b_c_d)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 17, in test_a_b_c_d_retains_b_c_d
+    self.assertEqual(fill(["A", "B", "C", "D"]), ["B", "C", "D"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'D'] != ['B', 'C', 'D']
+
+First differing element 0:
+'C'
+'B'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'D'
+
+- ['C', 'D']
++ ['B', 'C', 'D']
+?  +++++
+
+
+======================================================================
+FAIL: test_mutating_returned_list_does_not_alter_memory (test_example.ContractTests.test_mutating_returned_list_does_not_alter_memory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 27, in test_mutating_returned_list_does_not_alter_memory
+    self.assertEqual(memory.records(), ["B", "C", "D"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'D'] != ['B', 'C', 'D']
+
+First differing element 0:
+'C'
+'B'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'D'
+
+- ['C', 'D']
++ ['B', 'C', 'D']
+?  +++++
+
+
+======================================================================
+FAIL: test_every_fixture_row (test_example.FixtureTable.test_every_fixture_row) (kind='boundary', name='exactly capacity (3)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 100, in test_every_fixture_row
+    self.assertEqual(outcome(records), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['B', 'C'] != ['A', 'B', 'C']
+
+First differing element 0:
+'B'
+'A'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'C'
+
+- ['B', 'C']
++ ['A', 'B', 'C']
+?  +++++
+
+
+======================================================================
+FAIL: test_every_fixture_row (test_example.FixtureTable.test_every_fixture_row) (kind='boundary', name='capacity + 1 (4): contract case')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 100, in test_every_fixture_row
+    self.assertEqual(outcome(records), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'D'] != ['B', 'C', 'D']
+
+First differing element 0:
+'C'
+'B'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'D'
+
+- ['C', 'D']
++ ['B', 'C', 'D']
+?  +++++
+
+
+======================================================================
+FAIL: test_every_fixture_row (test_example.FixtureTable.test_every_fixture_row) (kind='boundary', name='duplicates count as records')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 100, in test_every_fixture_row
+    self.assertEqual(outcome(records), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A', 'A'] != ['A', 'A', 'A']
+
+Second list contains 1 additional elements.
+First extra element 2:
+'A'
+
+- ['A', 'A']
++ ['A', 'A', 'A']
+?       +++++
+
+
+======================================================================
+FAIL: test_every_fixture_row (test_example.FixtureTable.test_every_fixture_row) (kind='normal', name='many records')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 100, in test_every_fixture_row
+    self.assertEqual(outcome(records), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['F', 'G'] != ['E', 'F', 'G']
+
+First differing element 0:
+'F'
+'E'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'G'
+
+- ['F', 'G']
++ ['E', 'F', 'G']
+?  +++++
+
+
+======================================================================
+FAIL: test_rejected_record_leaves_memory_unchanged (test_example.InvalidCases.test_rejected_record_leaves_memory_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp4t777_j8/lab/test_example.py", line 85, in test_rejected_record_leaves_memory_unchanged
+    self.assertEqual(memory.records(), ["A", "B", "C"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['B', 'C'] != ['A', 'B', 'C']
+
+First differing element 0:
+'B'
+'A'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'C'
+
+- ['B', 'C']
++ ['A', 'B', 'C']
+?  +++++
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+FAILED (failures=10, errors=1)

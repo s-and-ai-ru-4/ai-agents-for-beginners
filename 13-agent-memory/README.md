@@ -160,6 +160,15 @@ A common pattern for self-improving agents involves introducing a **"knowledge a
 
 • **Knowledge Base Maintenance**: For a growing knowledge base, less frequently used information can be moved to "cold storage" to manage costs.
 
+## Applied lab: bounded short-term memory boundary cases
+
+[Applied lab R17-T039](./applied-labs/r17-t039/README.md) gives short-term memory a retention policy. It keeps at most three conversation records in arrival order, drops the oldest first, and returns a copy to callers. Its fixture covers the smallest valid, boundary and invalid cases. The boundary is explicit: exactly three records is valid, and a record is dropped only when a fourth arrives. **Simulation only:** an in-process list, not persisted and not connected to any memory service; Python 3 standard library.
+
+- Fixture: `A, B, C` → `[A, B, C]`; `A, B, C, D` → `[B, C, D]`; `""` → `ValueError`; `None` → `TypeError`.
+- Run: `python3 13-agent-memory/applied-labs/r17-t039/example.py` (ends with `all cases agree`).
+- Check: `python3 -m unittest discover -s 13-agent-memory/applied-labs/r17-t039 -p "test_*.py"` (15 tests, `OK`).
+- Limits: it counts records rather than tokens, and it does not summarise or move old turns to long-term memory.
+
 ## Got More Questions About Agent Memory?
 
 Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.

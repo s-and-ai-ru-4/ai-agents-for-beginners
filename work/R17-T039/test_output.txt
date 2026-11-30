@@ -1,0 +1,20 @@
+test_duplicates_are_separate_records (test_example.BoundaryCases.test_duplicates_are_separate_records) ... ok
+test_exactly_three_keeps_all (test_example.BoundaryCases.test_exactly_three_keeps_all) ... ok
+test_fourth_record_drops_only_the_oldest (test_example.BoundaryCases.test_fourth_record_drops_only_the_oldest) ... ok
+test_length_never_exceeds_capacity (test_example.BoundaryCases.test_length_never_exceeds_capacity) ... ok
+test_a_b_c_d_retains_b_c_d (test_example.ContractTests.test_a_b_c_d_retains_b_c_d) ... ok
+test_mutating_returned_list_does_not_alter_memory (test_example.ContractTests.test_mutating_returned_list_does_not_alter_memory) ... ok
+test_every_fixture_row (test_example.FixtureTable.test_every_fixture_row) ... ok
+test_fixture_covers_each_kind (test_example.FixtureTable.test_fixture_covers_each_kind) ... ok
+test_empty_and_blank_record (test_example.InvalidCases.test_empty_and_blank_record) ... ok
+test_invalid_capacity (test_example.InvalidCases.test_invalid_capacity) ... ok
+test_non_string_record (test_example.InvalidCases.test_non_string_record) ... ok
+test_rejected_record_leaves_memory_unchanged (test_example.InvalidCases.test_rejected_record_leaves_memory_unchanged) ... ok
+test_capacity_one_keeps_only_newest (test_example.SmallestValidCases.test_capacity_one_keeps_only_newest) ... ok
+test_new_memory_is_empty (test_example.SmallestValidCases.test_new_memory_is_empty) ... ok
+test_one_record (test_example.SmallestValidCases.test_one_record) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.000s
+
+OK
