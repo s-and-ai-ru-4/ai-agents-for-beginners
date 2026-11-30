@@ -191,3 +191,38 @@ Keep action summaries, timestamps, URLs, selected element descriptions, validati
 ## Next Lesson
 
 [Deploying Scalable Agents](../16-deploying-scalable-agents/README.md)
+
+
+## Local Browser Guardrails Simulation
+
+This lab demonstrates basic browser-action guardrails using a local mock fixture.
+
+It validates:
+- Allowed origin: `https://example.invalid`
+- Maximum action budget: 3 steps
+- Rejection of actions from other origins
+- Rejection of action sequences exceeding the step budget
+
+### Run the example
+
+```bash
+python3 15-browser-use/applied-labs/r17-t045/example.py
+```
+
+### Run the tests
+
+```bash
+python3 -m unittest discover -s 15-browser-use/applied-labs/r17-t045 -p "test_*.py"
+```
+
+### Expected behavior
+
+- Allowed origin → Accepted
+- Disallowed origin → Rejected
+- More than 3 actions → Rejected
+- Refactored implementation → Same behavior as baseline for the tested fixture
+
+### Limitations
+
+This is a local simulation only. It does not launch a real browser, access websites, use an AI model, or execute actual browser interactions. The fixture records actions for testing purposes only.
+
