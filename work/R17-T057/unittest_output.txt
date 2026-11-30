@@ -1,0 +1,27 @@
+$ python3 -m unittest discover -s 08-multi-agent/applied-labs/r17-t057 -p "test_*.py"
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+EXIT_CODE=0
+
+$ python3 -m unittest discover -s 08-multi-agent/applied-labs/r17-t057 -p "test_*.py" -v
+test_cli_normal_boundary_and_failure_modes (test_example.TestDependencyPlanValidation.test_cli_normal_boundary_and_failure_modes) ... ok
+test_cycle_detection_two_node_three_node_and_self_loop (test_example.TestDependencyPlanValidation.test_cycle_detection_two_node_three_node_and_self_loop) ... ok
+test_duplicate_task_ids_rejected (test_example.TestDependencyPlanValidation.test_duplicate_task_ids_rejected) ... ok
+test_empty_plan_boundary (test_example.TestDependencyPlanValidation.test_empty_plan_boundary) ... ok
+test_independent_tasks_are_deterministic (test_example.TestDependencyPlanValidation.test_independent_tasks_are_deterministic) ... ok
+test_invalid_inputs_and_taskspec_support (test_example.TestDependencyPlanValidation.test_invalid_inputs_and_taskspec_support) ... ok
+test_missing_dependency_checked_before_cycle_ordering (test_example.TestDependencyPlanValidation.test_missing_dependency_checked_before_cycle_ordering) ... ok
+test_missing_dependency_reports_task_and_missing_id (test_example.TestDependencyPlanValidation.test_missing_dependency_reports_task_and_missing_id) ... ok
+test_multiple_dependencies_diamond_and_duplicate_dep_entries (test_example.TestDependencyPlanValidation.test_multiple_dependencies_diamond_and_duplicate_dep_entries) ... ok
+test_partial_prefix_before_cycle_still_rejects_entire_plan (test_example.TestDependencyPlanValidation.test_partial_prefix_before_cycle_still_rejects_entire_plan) ... ok
+test_valid_chain_a_b_c (test_example.TestDependencyPlanValidation.test_valid_chain_a_b_c) ... ok
+test_worked_core_demo_regression (test_example.TestDependencyPlanValidation.test_worked_core_demo_regression) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK
+EXIT_CODE=0

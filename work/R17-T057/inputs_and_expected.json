@@ -1,0 +1,82 @@
+{
+  "fixtures": {
+    "valid_chain": {
+      "category": "normal",
+      "input": [
+        {"id": "A", "agent": "FlightSearchAgent (simulated)", "description": "Gather candidate flight schedules", "depends_on": []},
+        {"id": "B", "agent": "HotelBookingAgent (simulated)", "description": "Select hotel matching flight dates", "depends_on": ["A"]},
+        {"id": "C", "agent": "ItineraryAuditAgent (simulated)", "description": "Confirm combined itinerary constraints", "depends_on": ["B"]}
+      ],
+      "expected_valid": true,
+      "expected_execution_order": ["A", "B", "C"],
+      "expected_formatted_order": "A -> B -> C",
+      "expected_cli_exit_code": 0
+    },
+    "independent": {
+      "category": "normal",
+      "input": [
+        {"id": "C", "agent": "AnalyticsAgent (simulated)", "depends_on": []},
+        {"id": "A", "agent": "NotificationAgent (simulated)", "depends_on": []},
+        {"id": "B", "agent": "FeedbackAgent (simulated)", "depends_on": []}
+      ],
+      "expected_valid": true,
+      "expected_execution_order": ["A", "B", "C"],
+      "expected_formatted_order": "A -> B -> C",
+      "expected_cli_exit_code": 0
+    },
+    "diamond": {
+      "category": "normal_multiple_dependencies",
+      "input": [
+        {"id": "A", "agent": "IntakeAgent (simulated)", "depends_on": []},
+        {"id": "B", "agent": "ComplianceAgent (simulated)", "depends_on": ["A"]},
+        {"id": "C", "agent": "PaymentAgent (simulated)", "depends_on": ["A"]},
+        {"id": "D", "agent": "AuditAgent (simulated)", "depends_on": ["B", "C"]}
+      ],
+      "expected_valid": true,
+      "expected_execution_order": ["A", "B", "C", "D"],
+      "expected_formatted_order": "A -> B -> C -> D",
+      "expected_cli_exit_code": 0
+    },
+    "empty": {
+      "category": "boundary",
+      "input": [],
+      "expected_valid": true,
+      "expected_execution_order": [],
+      "expected_formatted_order": "(empty)",
+      "expected_cli_exit_code": 0
+    },
+    "cycle": {
+      "category": "failure_cycle",
+      "input": [
+        {"id": "A", "agent": "AgentA (simulated)", "depends_on": ["B"]},
+        {"id": "B", "agent": "AgentB (simulated)", "depends_on": ["A"]}
+      ],
+      "expected_valid": false,
+      "expected_error_type": "cycle_detected",
+      "expected_cycle": ["A", "B", "A"],
+      "expected_cli_exit_code": 1
+    },
+    "missing_dependency": {
+      "category": "failure_missing_dependency",
+      "input": [
+        {"id": "A", "agent": "AgentA (simulated)", "depends_on": []},
+        {"id": "B", "agent": "AgentB (simulated)", "depends_on": ["X"]}
+      ],
+      "expected_valid": false,
+      "expected_error_type": "missing_dependency",
+      "expected_missing_dependencies": [{"task_id": "B", "missing_dependency": "X"}],
+      "expected_cli_exit_code": 1
+    },
+    "duplicate_id": {
+      "category": "failure_duplicate_id",
+      "input": [
+        {"id": "A", "agent": "AgentA (simulated)", "depends_on": []},
+        {"id": "A", "agent": "AgentA_Duplicate (simulated)", "depends_on": []}
+      ],
+      "expected_valid": false,
+      "expected_error_type": "duplicate_task_id",
+      "expected_duplicate_id": "A",
+      "expected_cli_exit_code": 1
+    }
+  }
+}

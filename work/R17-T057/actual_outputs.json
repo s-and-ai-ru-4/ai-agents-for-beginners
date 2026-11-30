@@ -1,0 +1,283 @@
+{
+  "core_demo": {
+    "valid_chain": {
+      "valid": true,
+      "task_count": 3,
+      "execution_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "formatted_order": "A -> B -> C",
+      "dependency_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "task_id": "A",
+          "agent": "FlightSearchAgent (simulated)",
+          "depends_on": []
+        },
+        {
+          "step": 2,
+          "task_id": "B",
+          "agent": "HotelBookingAgent (simulated)",
+          "depends_on": [
+            "A"
+          ]
+        },
+        {
+          "step": 3,
+          "task_id": "C",
+          "agent": "ItineraryAuditAgent (simulated)",
+          "depends_on": [
+            "B"
+          ]
+        }
+      ],
+      "tie_break_rule": "alphabetical task_id via min-heap",
+      "simulated": true,
+      "simulation_note": "Local deterministic dependency-plan validation only; no live agents, LLMs, or external services were executed."
+    },
+    "cycle": {
+      "valid": false,
+      "error_type": "cycle_detected",
+      "message": "Cycle detected in dependency plan: A -> B -> A. Tasks in a cycle cannot be ordered for execution.",
+      "details": {
+        "cycle": [
+          "A",
+          "B",
+          "A"
+        ],
+        "blocked_tasks": [
+          "A",
+          "B"
+        ]
+      },
+      "simulated": true
+    },
+    "missing_dependency": {
+      "valid": false,
+      "error_type": "missing_dependency",
+      "message": "Missing dependency detected: task 'B' depends on unknown task 'X' (not defined in plan).",
+      "details": {
+        "missing_dependencies": [
+          {
+            "task_id": "B",
+            "missing_dependency": "X"
+          }
+        ]
+      },
+      "simulated": true
+    }
+  },
+  "all_fixtures": {
+    "valid_chain": {
+      "valid": true,
+      "task_count": 3,
+      "execution_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "formatted_order": "A -> B -> C",
+      "dependency_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "task_id": "A",
+          "agent": "FlightSearchAgent (simulated)",
+          "depends_on": []
+        },
+        {
+          "step": 2,
+          "task_id": "B",
+          "agent": "HotelBookingAgent (simulated)",
+          "depends_on": [
+            "A"
+          ]
+        },
+        {
+          "step": 3,
+          "task_id": "C",
+          "agent": "ItineraryAuditAgent (simulated)",
+          "depends_on": [
+            "B"
+          ]
+        }
+      ],
+      "tie_break_rule": "alphabetical task_id via min-heap",
+      "simulated": true,
+      "simulation_note": "Local deterministic dependency-plan validation only; no live agents, LLMs, or external services were executed."
+    },
+    "independent": {
+      "valid": true,
+      "task_count": 3,
+      "execution_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "formatted_order": "A -> B -> C",
+      "dependency_edges": [],
+      "steps": [
+        {
+          "step": 1,
+          "task_id": "A",
+          "agent": "NotificationAgent (simulated)",
+          "depends_on": []
+        },
+        {
+          "step": 2,
+          "task_id": "B",
+          "agent": "FeedbackAgent (simulated)",
+          "depends_on": []
+        },
+        {
+          "step": 3,
+          "task_id": "C",
+          "agent": "AnalyticsAgent (simulated)",
+          "depends_on": []
+        }
+      ],
+      "tie_break_rule": "alphabetical task_id via min-heap",
+      "simulated": true,
+      "simulation_note": "Local deterministic dependency-plan validation only; no live agents, LLMs, or external services were executed."
+    },
+    "diamond": {
+      "valid": true,
+      "task_count": 4,
+      "execution_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "formatted_order": "A -> B -> C -> D",
+      "dependency_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "task_id": "A",
+          "agent": "IntakeAgent (simulated)",
+          "depends_on": []
+        },
+        {
+          "step": 2,
+          "task_id": "B",
+          "agent": "ComplianceAgent (simulated)",
+          "depends_on": [
+            "A"
+          ]
+        },
+        {
+          "step": 3,
+          "task_id": "C",
+          "agent": "PaymentAgent (simulated)",
+          "depends_on": [
+            "A"
+          ]
+        },
+        {
+          "step": 4,
+          "task_id": "D",
+          "agent": "AuditAgent (simulated)",
+          "depends_on": [
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "tie_break_rule": "alphabetical task_id via min-heap",
+      "simulated": true,
+      "simulation_note": "Local deterministic dependency-plan validation only; no live agents, LLMs, or external services were executed."
+    },
+    "empty": {
+      "valid": true,
+      "task_count": 0,
+      "execution_order": [],
+      "formatted_order": "(empty)",
+      "dependency_edges": [],
+      "steps": [],
+      "tie_break_rule": "alphabetical task_id via min-heap",
+      "simulated": true,
+      "simulation_note": "Empty task plan validated locally (0 tasks to schedule); no live agents or external tools were invoked."
+    },
+    "cycle": {
+      "valid": false,
+      "error_type": "cycle_detected",
+      "message": "Cycle detected in dependency plan: A -> B -> A. Tasks in a cycle cannot be ordered for execution.",
+      "details": {
+        "cycle": [
+          "A",
+          "B",
+          "A"
+        ],
+        "blocked_tasks": [
+          "A",
+          "B"
+        ]
+      },
+      "simulated": true
+    },
+    "missing_dependency": {
+      "valid": false,
+      "error_type": "missing_dependency",
+      "message": "Missing dependency detected: task 'B' depends on unknown task 'X' (not defined in plan).",
+      "details": {
+        "missing_dependencies": [
+          {
+            "task_id": "B",
+            "missing_dependency": "X"
+          }
+        ]
+      },
+      "simulated": true
+    },
+    "duplicate_id": {
+      "valid": false,
+      "error_type": "duplicate_task_id",
+      "message": "Duplicate task ID 'A' found at index 1.",
+      "details": {
+        "duplicate_id": "A",
+        "index": 1
+      },
+      "simulated": true
+    }
+  },
+  "all_expected_assertions_matched": true
+}
