@@ -1,0 +1,11 @@
+R17-T042 dependency-plan validation (simulation; no agents are run)
+case                       expected                                   direct                                     reference                                  ok
+linear A<-B<-C             ['A', 'B', 'C']                            ['A', 'B', 'C']                            ['A', 'B', 'C']                            yes
+same plan, keys shuffled   ['A', 'B', 'C']                            ['A', 'B', 'C']                            ['A', 'B', 'C']                            yes
+diamond                    ['A', 'B', 'C', 'D']                       ['A', 'B', 'C', 'D']                       ['A', 'B', 'C', 'D']                       yes
+empty plan                 []                                         []                                         []                                         yes
+single task                ['A']                                      ['A']                                      ['A']                                      yes
+cycle A->B->A              ('CycleError', ['A', 'B'])                 ('CycleError', ['A', 'B'])                 ('CycleError', ['A', 'B'])                 yes
+self dependency            ('CycleError', ['A'])                      ('CycleError', ['A'])                      ('CycleError', ['A'])                      yes
+unknown dependency         ('UnknownDependencyError', {'B': ['Z']})   ('UnknownDependencyError', {'B': ['Z']})   ('UnknownDependencyError', {'B': ['Z']})   yes
+all cases agree

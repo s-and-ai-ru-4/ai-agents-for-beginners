@@ -1,0 +1,117 @@
+mutation: 'order.append(task)' -> 'order.insert(0, task)'
+
+F...FFFFF.F.
+======================================================================
+FAIL: test_duplicate_dependency_counted_once (test_example.BoundaryTests.test_duplicate_dependency_counted_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpoznd1896/lab/test_example.py", line 49, in test_duplicate_dependency_counted_once
+    self.assertEqual(order_plan({"A": [], "B": ["A", "A"]}), ["A", "B"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['B', 'A'] != ['A', 'B']
+
+First differing element 0:
+'B'
+'A'
+
+- ['B', 'A']
++ ['A', 'B']
+
+======================================================================
+FAIL: test_every_fixture_agrees (test_example.ComparisonTests.test_every_fixture_agrees) (case='linear A<-B<-C')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpoznd1896/lab/test_example.py", line 63, in test_every_fixture_agrees
+    self.assertEqual(run(order_plan, row["plan"]), row["expect"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'B', 'A'] != ['A', 'B', 'C']
+
+First differing element 0:
+'C'
+'A'
+
+- ['C', 'B', 'A']
+?   ^         ^
+
++ ['A', 'B', 'C']
+?   ^         ^
+
+
+======================================================================
+FAIL: test_every_fixture_agrees (test_example.ComparisonTests.test_every_fixture_agrees) (case='same plan, keys shuffled')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpoznd1896/lab/test_example.py", line 63, in test_every_fixture_agrees
+    self.assertEqual(run(order_plan, row["plan"]), row["expect"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'B', 'A'] != ['A', 'B', 'C']
+
+First differing element 0:
+'C'
+'A'
+
+- ['C', 'B', 'A']
+?   ^         ^
+
++ ['A', 'B', 'C']
+?   ^         ^
+
+
+======================================================================
+FAIL: test_every_fixture_agrees (test_example.ComparisonTests.test_every_fixture_agrees) (case='diamond')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpoznd1896/lab/test_example.py", line 63, in test_every_fixture_agrees
+    self.assertEqual(run(order_plan, row["plan"]), row["expect"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['D', 'C', 'B', 'A'] != ['A', 'B', 'C', 'D']
+
+First differing element 0:
+'D'
+'A'
+
+- ['D', 'C', 'B', 'A']
++ ['A', 'B', 'C', 'D']
+
+======================================================================
+FAIL: test_order_respects_every_dependency (test_example.ComparisonTests.test_order_respects_every_dependency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpoznd1896/lab/test_example.py", line 74, in test_order_respects_every_dependency
+    self.assertLess(position[dep], position[task], row["name"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 not less than 1 : linear A<-B<-C
+
+======================================================================
+FAIL: test_wrong_expectation_is_detected (test_example.ComparisonTests.test_wrong_expectation_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpoznd1896/lab/test_example.py", line 78, in test_wrong_expectation_is_detected
+    self.assertNotEqual(order_plan({"A": [], "B": ["A"], "C": ["B"]}), ["C", "B", "A"])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['C', 'B', 'A'] == ['C', 'B', 'A']
+
+======================================================================
+FAIL: test_linear_plan_orders_a_b_c (test_example.ContractTests.test_linear_plan_orders_a_b_c)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpoznd1896/lab/test_example.py", line 26, in test_linear_plan_orders_a_b_c
+    self.assertEqual(order_plan({"A": [], "B": ["A"], "C": ["B"]}), ["A", "B", "C"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'B', 'A'] != ['A', 'B', 'C']
+
+First differing element 0:
+'C'
+'A'
+
+- ['C', 'B', 'A']
+?   ^         ^
+
++ ['A', 'B', 'C']
+?   ^         ^
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (failures=7)

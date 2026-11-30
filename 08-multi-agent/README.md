@@ -191,6 +191,15 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 - <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentic design patterns</a>
 
 
+## Applied lab: validate a task plan before agents run
+
+[Applied lab R17-T042](./applied-labs/r17-t042/README.md) checks a small multi-agent plan before any hand-off. It rejects unknown dependencies (reported by task ID) and cycles, and orders a valid plan so each task follows its dependencies. It compares two independent implementations with an explicit expected-result table. **Simulation only:** no agent or model runs; Python 3 standard library.
+
+- Fixture: `{"A": [], "B": ["A"], "C": ["B"]}` → order `A, B, C`; `{"A": ["B"], "B": ["A"]}` → `CycleError`; `{"A": [], "B": ["A", "Z"]}` → `UnknownDependencyError` for task `B`.
+- Run: `python3 08-multi-agent/applied-labs/r17-t042/example.py` (prints expected vs actual and ends with `all cases agree`).
+- Check: `python3 -m unittest discover -s 08-multi-agent/applied-labs/r17-t042 -p "test_*.py"` (10 tests, `OK`).
+- Limits: tasks are not executed, there is no parallel scheduling, and plans are not changed at run time.
+
 ## Previous Lesson
 
 [Planning Design](../07-planning-design/README.md)
