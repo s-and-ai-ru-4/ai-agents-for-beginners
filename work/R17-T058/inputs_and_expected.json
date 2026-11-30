@@ -1,0 +1,39 @@
+{
+  "expected_canonical_json": "{\"action\":\"transfer\",\"amount\":500,\"to\":\"A\"}",
+  "expected_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+  "cases": {
+    "normal_transfer": {
+      "input": {"action": "transfer", "amount": 500, "to": "A"},
+      "expected_valid": true,
+      "expected_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9"
+    },
+    "reordered_keys": {
+      "input": {"to": "A", "amount": 500, "action": "transfer"},
+      "expected_valid": true,
+      "expected_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9"
+    },
+    "tampered_amount_501": {
+      "input": {"action": "transfer", "amount": 501, "to": "A"},
+      "receipt_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "expected_valid": false,
+      "expected_actual_digest": "sha256:ef2a9330d910a47a37453ff3ef7dd19105793f365d418c0d8a23f6f6eda66da6"
+    },
+    "failure_missing_action": {
+      "input": {"amount": 500, "to": "A"},
+      "expected_error_type": "missing_action_field"
+    },
+    "failure_empty_action": {
+      "input": {},
+      "expected_error_type": "empty_action"
+    },
+    "failure_missing_digest": {
+      "receipt": {"action": {"action": "transfer", "amount": 500, "to": "A"}},
+      "expected_error_type": "missing_digest"
+    },
+    "recovery_valid_transfer": {
+      "input": {"action": "transfer", "amount": 250, "to": "B"},
+      "expected_valid": true,
+      "expected_digest": "sha256:3281268a1bec7abe7cb8efd4328cb2a79d6ea9b4fc72598b1661567d38a6545f"
+    }
+  }
+}
