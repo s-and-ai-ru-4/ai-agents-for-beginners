@@ -1,0 +1,18 @@
+test_every_question_check_passes (test_example.AppliedQuestions.test_every_question_check_passes) ... ok
+test_q1_predict_output (test_example.AppliedQuestions.test_q1_predict_output) ... ok
+test_q2_diagnose_strict_comparison_bug (test_example.AppliedQuestions.test_q2_diagnose_strict_comparison_bug) ... ok
+test_q3_boundary_policy_no_rounding (test_example.AppliedQuestions.test_q3_boundary_policy_no_rounding) ... ok
+test_both_reasons_reported (test_example.BoundaryTests.test_both_reasons_reported) ... ok
+test_range_ends_are_valid (test_example.BoundaryTests.test_range_ends_are_valid) ... ok
+test_type_errors (test_example.BoundaryTests.test_type_errors) ... ok
+test_confidence_0_79_requires_review (test_example.ContractTests.test_confidence_0_79_requires_review) ... ok
+test_confidence_outside_range_rejected (test_example.ContractTests.test_confidence_outside_range_rejected) ... ok
+test_fixture_table (test_example.ContractTests.test_fixture_table) ... ok
+test_one_evidence_item_requires_review (test_example.ContractTests.test_one_evidence_item_requires_review) ... ok
+test_thresholds_met_answers (test_example.ContractTests.test_thresholds_met_answers) ... ok
+test_wrong_expectation_is_detected (test_example.WrongResultDetected.test_wrong_expectation_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.000s
+
+OK

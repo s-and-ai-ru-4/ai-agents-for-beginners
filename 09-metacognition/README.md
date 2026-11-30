@@ -1425,6 +1425,15 @@ Metacognition is a powerful tool that can significantly enhance the capabilities
 
 Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.
 
+## Applied lab: confidence-gated escalation
+
+[Applied lab R17-T040](./applied-labs/r17-t040/README.md) turns metacognition into a small self-check before answering. A result with `confidence >= 0.8` and at least 2 evidence items is answered. Otherwise it goes to review, and confidence outside 0..1 is rejected. Three applied questions (predict an output, diagnose a failure, choose a boundary policy) each have a rationale and an executable check. **Simulation only:** values are typed into the fixture, not produced by a model; Python 3 standard library.
+
+- Fixture: `(0.8, 2)` → `answer`; `(0.79, 2)` → `review`; `(0.9, 1)` → `review`; `(1.01, 3)` → `ValueError`.
+- Run: `python3 09-metacognition/applied-labs/r17-t040/example.py` (ends with `all cases agree`).
+- Check: `python3 -m unittest discover -s 09-metacognition/applied-labs/r17-t040 -p "test_*.py"` (13 tests, `OK`).
+- Limits: it does not test model calibration or evidence quality, and nobody is notified on review.
+
 ## Previous Lesson
 
 [Multi-Agent Design Pattern](../08-multi-agent/README.md)

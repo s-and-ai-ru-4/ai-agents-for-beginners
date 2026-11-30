@@ -1,0 +1,43 @@
+mutation: 'if confidence < CONFIDENCE_THRESHOLD:' -> 'if confidence <= CONFIDENCE_THRESHOLD:'
+
+...F.....F.F.
+======================================================================
+FAIL: test_q3_boundary_policy_no_rounding (test_example.AppliedQuestions.test_q3_boundary_policy_no_rounding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpv0o5arqz/lab/test_example.py", line 76, in test_q3_boundary_policy_no_rounding
+    self.assertEqual(decide(round(computed, 2), 2).action, "answer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'review' != 'answer'
+- review
++ answer
+
+
+======================================================================
+FAIL: test_fixture_table (test_example.ContractTests.test_fixture_table) (case='both thresholds met exactly')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpv0o5arqz/lab/test_example.py", line 37, in test_fixture_table
+    self.assertEqual(outcome(conf, ev), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'review' != 'answer'
+- review
++ answer
+
+
+======================================================================
+FAIL: test_thresholds_met_answers (test_example.ContractTests.test_thresholds_met_answers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmpv0o5arqz/lab/test_example.py", line 17, in test_thresholds_met_answers
+    self.assertEqual(decide(0.8, 2).action, "answer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'review' != 'answer'
+- review
++ answer
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+FAILED (failures=3)
