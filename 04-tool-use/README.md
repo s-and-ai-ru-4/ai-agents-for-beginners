@@ -358,3 +358,16 @@ After you learn to deploy agents in [Lesson 16](../16-deploying-scalable-agents/
 ## Next Lesson
 
 [Agentic RAG](../05-agentic-rag/README.md)
+
+## Applied Lab: Typed Tool Dispatch Contract Fixture (R17-T037)
+
+Local simulated contract fixture only using the Python 3 standard library (`dispatch_tool_call` and `run_worked_examples`) with an explicit allowlist (`add`, `multiply`) and numeric validation; no live model, external API, GPU, physical device, or full MCP transport implementation. A failed call returns a structured error envelope and never dispatches another tool.
+
+- **Example:** [applied-labs/r17-t037/example.py](applied-labs/r17-t037/example.py)
+- **Tests:** [applied-labs/r17-t037/test_example.py](applied-labs/r17-t037/test_example.py)
+
+Command:
+python3 -m unittest discover -s 04-tool-use/applied-labs/r17-t037 -p "test_*.py"
+
+Expected output:
+Ran 6 tests ... OK
