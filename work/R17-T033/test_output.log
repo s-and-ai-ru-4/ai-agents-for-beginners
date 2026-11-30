@@ -1,0 +1,12 @@
+test_empty_result_still_records_all_five_steps (test_example.LexicalRetrievalTests.test_empty_result_still_records_all_five_steps) ... ok
+test_invariant_catches_deliberate_broken_variants (test_example.LexicalRetrievalTests.test_invariant_catches_deliberate_broken_variants) ... ok
+test_invariant_holds_for_all_fixture_queries (test_example.LexicalRetrievalTests.test_invariant_holds_for_all_fixture_queries) ... ok
+test_normal_query_ranks_and_excludes_zero_score (test_example.LexicalRetrievalTests.test_normal_query_ranks_and_excludes_zero_score) ... ok
+test_tie_break_and_case_insensitive_normalization (test_example.LexicalRetrievalTests.test_tie_break_and_case_insensitive_normalization) ... ok
+test_trace_has_exact_five_steps_and_isolated_snapshots (test_example.LexicalRetrievalTests.test_trace_has_exact_five_steps_and_isolated_snapshots) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+EXIT_CODE=0

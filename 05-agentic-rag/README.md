@@ -141,6 +141,62 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 
 After you learn to deploy agents in [Lesson 16](../16-deploying-scalable-agents/README.md), you can smoke-test this lesson's `TravelRAGAgent` — checking that its answers stay grounded in the knowledge base — with [`tests/lesson-05-smoke-tests.json`](../tests/lesson-05-smoke-tests.json). See [`tests/README.md`](../tests/README.md) for how to run it.
 
+## Applied lab R17-T033: lexical retrieval with source attribution
+
+> **Note (Lexical Test Double / Simulation):** [applied-labs/r17-t033/example.py](./applied-labs/r17-t033/example.py) is a lexical test double / simulation using pure Python word-overlap matching, not a production vector search. It uses no embeddings, vector database, LLM, or cloud service, and makes no claims about real hardware, cloud service behavior, or retrieval/model performance.
+
+This lab demonstrates query normalization (`normalize`), word-overlap scoring, zero-score exclusion, deterministic tie-breaking (`(-score, doc_id)`), source attribution via `doc_id`, a 5-step state trace (`normalize`, `score`, `filter`, `rank`, `output`), and a state-to-output invariant check (`check_invariant`).
+
+**Prerequisites:** Python 3 standard library only (no extra packages, API keys, or network access).
+
+**Fixture:**
+- `DOCUMENTS = {"A": "red apple", "B": "green apple", "C": "blue sky"}`
+- `QUERIES = ("red apple", "ocean", "apple")`
+
+**Exact commands:**
+
+```bash
+python3 05-agentic-rag/applied-labs/r17-t033/example.py
+python3 -m unittest discover -s 05-agentic-rag/applied-labs/r17-t033 -p "test_*.py" -v
+```
+
+**Exact expected output (`example.py`):**
+
+```text
+LEXICAL TEST DOUBLE / SIMULATION — not a production vector search, no embeddings, no claims about real retrieval quality.
+DOCUMENTS: {'A': 'red apple', 'B': 'green apple', 'C': 'blue sky'}
+---
+QUERY: 'red apple'
+RESULTS: [{'doc_id': 'A', 'score': 2, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+INVARIANT_VIOLATIONS: []
+TRACE:
+  - normalize: {'query_tokens': ['apple', 'red'], 'doc_tokens': {'A': ['apple', 'red'], 'B': ['apple', 'green'], 'C': ['blue', 'sky']}}
+  - score: {'A': 2, 'B': 1, 'C': 0}
+  - filter: ['A', 'B']
+  - rank: [('A', 2), ('B', 1)]
+  - output: [{'doc_id': 'A', 'score': 2, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+---
+QUERY: 'ocean'
+RESULTS: []
+INVARIANT_VIOLATIONS: []
+TRACE:
+  - normalize: {'query_tokens': ['ocean'], 'doc_tokens': {'A': ['apple', 'red'], 'B': ['apple', 'green'], 'C': ['blue', 'sky']}}
+  - score: {'A': 0, 'B': 0, 'C': 0}
+  - filter: []
+  - rank: []
+  - output: []
+---
+QUERY: 'apple'
+RESULTS: [{'doc_id': 'A', 'score': 1, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+INVARIANT_VIOLATIONS: []
+TRACE:
+  - normalize: {'query_tokens': ['apple'], 'doc_tokens': {'A': ['apple', 'red'], 'B': ['apple', 'green'], 'C': ['blue', 'sky']}}
+  - score: {'A': 1, 'B': 1, 'C': 0}
+  - filter: ['A', 'B']
+  - rank: [('A', 1), ('B', 1)]
+  - output: [{'doc_id': 'A', 'score': 1, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+```
+
 ## Previous Lesson
 
 [Tool Use Design Pattern](../04-tool-use/README.md)

@@ -1,0 +1,33 @@
+LEXICAL TEST DOUBLE / SIMULATION — not a production vector search, no embeddings, no claims about real retrieval quality.
+DOCUMENTS: {'A': 'red apple', 'B': 'green apple', 'C': 'blue sky'}
+---
+QUERY: 'red apple'
+RESULTS: [{'doc_id': 'A', 'score': 2, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+INVARIANT_VIOLATIONS: []
+TRACE:
+  - normalize: {'query_tokens': ['apple', 'red'], 'doc_tokens': {'A': ['apple', 'red'], 'B': ['apple', 'green'], 'C': ['blue', 'sky']}}
+  - score: {'A': 2, 'B': 1, 'C': 0}
+  - filter: ['A', 'B']
+  - rank: [('A', 2), ('B', 1)]
+  - output: [{'doc_id': 'A', 'score': 2, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+---
+QUERY: 'ocean'
+RESULTS: []
+INVARIANT_VIOLATIONS: []
+TRACE:
+  - normalize: {'query_tokens': ['ocean'], 'doc_tokens': {'A': ['apple', 'red'], 'B': ['apple', 'green'], 'C': ['blue', 'sky']}}
+  - score: {'A': 0, 'B': 0, 'C': 0}
+  - filter: []
+  - rank: []
+  - output: []
+---
+QUERY: 'apple'
+RESULTS: [{'doc_id': 'A', 'score': 1, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+INVARIANT_VIOLATIONS: []
+TRACE:
+  - normalize: {'query_tokens': ['apple'], 'doc_tokens': {'A': ['apple', 'red'], 'B': ['apple', 'green'], 'C': ['blue', 'sky']}}
+  - score: {'A': 1, 'B': 1, 'C': 0}
+  - filter: ['A', 'B']
+  - rank: [('A', 1), ('B', 1)]
+  - output: [{'doc_id': 'A', 'score': 1, 'text': 'red apple'}, {'doc_id': 'B', 'score': 1, 'text': 'green apple'}]
+EXIT_CODE=0

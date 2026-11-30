@@ -1,0 +1,32 @@
+test_empty_result_still_records_all_five_steps (test_example.LexicalRetrievalTests.test_empty_result_still_records_all_five_steps) ... ok
+test_invariant_catches_deliberate_broken_variants (test_example.LexicalRetrievalTests.test_invariant_catches_deliberate_broken_variants) ... ok
+test_invariant_holds_for_all_fixture_queries (test_example.LexicalRetrievalTests.test_invariant_holds_for_all_fixture_queries) ... ok
+test_normal_query_ranks_and_excludes_zero_score (test_example.LexicalRetrievalTests.test_normal_query_ranks_and_excludes_zero_score) ... FAIL
+test_tie_break_and_case_insensitive_normalization (test_example.LexicalRetrievalTests.test_tie_break_and_case_insensitive_normalization) ... ok
+test_trace_has_exact_five_steps_and_isolated_snapshots (test_example.LexicalRetrievalTests.test_trace_has_exact_five_steps_and_isolated_snapshots) ... ok
+
+======================================================================
+FAIL: test_normal_query_ranks_and_excludes_zero_score (test_example.LexicalRetrievalTests.test_normal_query_ranks_and_excludes_zero_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yatharthujwal/Documents/ai-agents-for-beginners/05-agentic-rag/applied-labs/r17-t033/test_example.py", line 18, in test_normal_query_ranks_and_excludes_zero_score
+    self.assertEqual([item["score"] for item in results], [99, 1])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [2, 1] != [99, 1]
+
+First differing element 0:
+2
+99
+
+- [2, 1]
+?  ^
+
++ [99, 1]
+?  ^^
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)
+EXIT_CODE=1
