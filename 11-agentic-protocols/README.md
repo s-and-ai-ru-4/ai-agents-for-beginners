@@ -181,3 +181,15 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Next Lesson
 
 [Context Engineering for AI Agents](../12-context-engineering/README.md)
+## Applied Lab: Bounded Conversation Memory Refactor (R17-T035)
+
+Local simulated in-memory fixture only using the Python 3 standard library (`BoundedConversationMemory`, `RetentionPolicy`, and `prove_equivalence`); no live model, external API, GPU, database, or physical device, and no real MCP/A2A/NLWeb transport or distributed persistence. Extracts `RetentionPolicy` to own windowing and returns a defensive copy on read so callers cannot mutate internal state.
+
+- **Example:** [applied-labs/r17-t035/example.py](applied-labs/r17-t035/example.py)
+- **Tests:** [applied-labs/r17-t035/test_example.py](applied-labs/r17-t035/test_example.py)
+
+Command:
+python3 -m unittest discover -s 11-agentic-protocols/applied-labs/r17-t035 -p "test_*.py"
+
+Expected output:
+Ran 5 tests ... OK

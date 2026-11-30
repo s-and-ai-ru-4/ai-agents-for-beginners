@@ -178,3 +178,15 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to
 ## Next Lesson
 
 [Memory for AI Agents](../13-agent-memory/README.md)
+## Applied Lab: Prompt-Template Escaping Failure and Recovery (R17-T038)
+
+Local simulated fixture only using Python 3 standard library (`render_prompt` and `run_failure_and_recovery_demo`); no live model, external API, GPU, or database, and templating alone does not prevent prompt injection.
+
+- **Example:** [applied-labs/r17-t038/example.py](applied-labs/r17-t038/example.py)
+- **Tests:** [applied-labs/r17-t038/test_example.py](applied-labs/r17-t038/test_example.py)
+
+Command:
+python3 -m unittest discover -s 12-context-engineering/applied-labs/r17-t038 -p "test_*.py"
+
+Expected output:
+Ran 4 tests ... OK
