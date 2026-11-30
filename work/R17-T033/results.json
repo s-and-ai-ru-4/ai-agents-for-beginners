@@ -1,0 +1,255 @@
+{
+  "documents": {
+    "A": "red apple",
+    "B": "green apple",
+    "C": "blue sky"
+  },
+  "queries": [
+    "red apple",
+    "ocean",
+    "apple"
+  ],
+  "runs": {
+    "red apple": {
+      "expected": [
+        {
+          "doc_id": "A",
+          "score": 2,
+          "text": "red apple"
+        },
+        {
+          "doc_id": "B",
+          "score": 1,
+          "text": "green apple"
+        }
+      ],
+      "actual": [
+        {
+          "doc_id": "A",
+          "score": 2,
+          "text": "red apple"
+        },
+        {
+          "doc_id": "B",
+          "score": 1,
+          "text": "green apple"
+        }
+      ],
+      "match": true,
+      "invariant_violations": [],
+      "trace": [
+        {
+          "step": "normalize",
+          "state": {
+            "query_tokens": [
+              "apple",
+              "red"
+            ],
+            "doc_tokens": {
+              "A": [
+                "apple",
+                "red"
+              ],
+              "B": [
+                "apple",
+                "green"
+              ],
+              "C": [
+                "blue",
+                "sky"
+              ]
+            }
+          }
+        },
+        {
+          "step": "score",
+          "state": {
+            "A": 2,
+            "B": 1,
+            "C": 0
+          }
+        },
+        {
+          "step": "filter",
+          "state": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": "rank",
+          "state": [
+            [
+              "A",
+              2
+            ],
+            [
+              "B",
+              1
+            ]
+          ]
+        },
+        {
+          "step": "output",
+          "state": [
+            {
+              "doc_id": "A",
+              "score": 2,
+              "text": "red apple"
+            },
+            {
+              "doc_id": "B",
+              "score": 1,
+              "text": "green apple"
+            }
+          ]
+        }
+      ]
+    },
+    "ocean": {
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "invariant_violations": [],
+      "trace": [
+        {
+          "step": "normalize",
+          "state": {
+            "query_tokens": [
+              "ocean"
+            ],
+            "doc_tokens": {
+              "A": [
+                "apple",
+                "red"
+              ],
+              "B": [
+                "apple",
+                "green"
+              ],
+              "C": [
+                "blue",
+                "sky"
+              ]
+            }
+          }
+        },
+        {
+          "step": "score",
+          "state": {
+            "A": 0,
+            "B": 0,
+            "C": 0
+          }
+        },
+        {
+          "step": "filter",
+          "state": []
+        },
+        {
+          "step": "rank",
+          "state": []
+        },
+        {
+          "step": "output",
+          "state": []
+        }
+      ]
+    },
+    "apple": {
+      "expected": [
+        {
+          "doc_id": "A",
+          "score": 1,
+          "text": "red apple"
+        },
+        {
+          "doc_id": "B",
+          "score": 1,
+          "text": "green apple"
+        }
+      ],
+      "actual": [
+        {
+          "doc_id": "A",
+          "score": 1,
+          "text": "red apple"
+        },
+        {
+          "doc_id": "B",
+          "score": 1,
+          "text": "green apple"
+        }
+      ],
+      "match": true,
+      "invariant_violations": [],
+      "trace": [
+        {
+          "step": "normalize",
+          "state": {
+            "query_tokens": [
+              "apple"
+            ],
+            "doc_tokens": {
+              "A": [
+                "apple",
+                "red"
+              ],
+              "B": [
+                "apple",
+                "green"
+              ],
+              "C": [
+                "blue",
+                "sky"
+              ]
+            }
+          }
+        },
+        {
+          "step": "score",
+          "state": {
+            "A": 1,
+            "B": 1,
+            "C": 0
+          }
+        },
+        {
+          "step": "filter",
+          "state": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": "rank",
+          "state": [
+            [
+              "A",
+              1
+            ],
+            [
+              "B",
+              1
+            ]
+          ]
+        },
+        {
+          "step": "output",
+          "state": [
+            {
+              "doc_id": "A",
+              "score": 1,
+              "text": "red apple"
+            },
+            {
+              "doc_id": "B",
+              "score": 1,
+              "text": "green apple"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
