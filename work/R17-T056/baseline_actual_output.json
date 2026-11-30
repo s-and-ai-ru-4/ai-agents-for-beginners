@@ -1,0 +1,158 @@
+[
+  {
+    "id": "help_basic",
+    "decision": {
+      "input": "I need help resetting my workspace configuration.",
+      "normalized_input": "i need help resetting my workspace configuration.",
+      "matched_intents": [
+        "help"
+      ],
+      "matched_rules": [
+        "help->support"
+      ],
+      "selected_rule": "help->support",
+      "selected_handler": "support",
+      "priority": 1,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": false,
+      "reason": "Matched whole-word intent 'help'; selected rule 'help->support' (priority 1) and handler 'support'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED support handler] Support stub accepted request: 'i need help resetting my workspace configuration.' (no live agent or LLM invoked)."
+    }
+  },
+  {
+    "id": "calculate_basic",
+    "decision": {
+      "input": "Please calculate the monthly total for 3 seats.",
+      "normalized_input": "please calculate the monthly total for 3 seats.",
+      "matched_intents": [
+        "calculate"
+      ],
+      "matched_rules": [
+        "calculate->calculator"
+      ],
+      "selected_rule": "calculate->calculator",
+      "selected_handler": "calculator",
+      "priority": 2,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": false,
+      "reason": "Matched whole-word intent 'calculate'; selected rule 'calculate->calculator' (priority 2) and handler 'calculator'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED calculator handler] Calculator stub accepted request: 'please calculate the monthly total for 3 seats.' (no expression evaluator, model, or external service invoked)."
+    }
+  },
+  {
+    "id": "ambiguous_help_first",
+    "decision": {
+      "input": "Can you help me calculate the travel budget?",
+      "normalized_input": "can you help me calculate the travel budget?",
+      "matched_intents": [
+        "help",
+        "calculate"
+      ],
+      "matched_rules": [
+        "help->support",
+        "calculate->calculator"
+      ],
+      "selected_rule": "help->support",
+      "selected_handler": "support",
+      "priority": 1,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": true,
+      "reason": "Ambiguous input matched multiple intents ['help', 'calculate']; resolved using priority policy 'help (1) > calculate (2) > fallback (99)' to select rule 'help->support' and handler 'support'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED support handler] Support stub accepted request: 'can you help me calculate the travel budget?' (no live agent or LLM invoked)."
+    }
+  },
+  {
+    "id": "ambiguous_calculate_first",
+    "decision": {
+      "input": "Calculate the travel budget and help me check it.",
+      "normalized_input": "calculate the travel budget and help me check it.",
+      "matched_intents": [
+        "help",
+        "calculate"
+      ],
+      "matched_rules": [
+        "help->support",
+        "calculate->calculator"
+      ],
+      "selected_rule": "help->support",
+      "selected_handler": "support",
+      "priority": 1,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": true,
+      "reason": "Ambiguous input matched multiple intents ['help', 'calculate']; resolved using priority policy 'help (1) > calculate (2) > fallback (99)' to select rule 'help->support' and handler 'support'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED support handler] Support stub accepted request: 'calculate the travel budget and help me check it.' (no live agent or LLM invoked)."
+    }
+  },
+  {
+    "id": "unknown_general",
+    "decision": {
+      "input": "What is the weather forecast for tomorrow?",
+      "normalized_input": "what is the weather forecast for tomorrow?",
+      "matched_intents": [],
+      "matched_rules": [],
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": false,
+      "reason": "No known whole-word intent matched; routed via 'default->fallback' (priority 99) to handler 'fallback'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: 'what is the weather forecast for tomorrow?' (no live agent or LLM invoked)."
+    }
+  },
+  {
+    "id": "boundary_substring_helpful",
+    "decision": {
+      "input": "That documentation was helpful, thanks!",
+      "normalized_input": "that documentation was helpful, thanks!",
+      "matched_intents": [],
+      "matched_rules": [],
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": false,
+      "reason": "No known whole-word intent matched; routed via 'default->fallback' (priority 99) to handler 'fallback'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: 'that documentation was helpful, thanks!' (no live agent or LLM invoked)."
+    }
+  },
+  {
+    "id": "boundary_substring_recalculate",
+    "decision": {
+      "input": "Let us recalculate the estimate with a calculator.",
+      "normalized_input": "let us recalculate the estimate with a calculator.",
+      "matched_intents": [],
+      "matched_rules": [],
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": false,
+      "reason": "No known whole-word intent matched; routed via 'default->fallback' (priority 99) to handler 'fallback'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: 'let us recalculate the estimate with a calculator.' (no live agent or LLM invoked)."
+    }
+  },
+  {
+    "id": "boundary_empty_whitespace",
+    "decision": {
+      "input": "   \t\n",
+      "normalized_input": "",
+      "matched_intents": [],
+      "matched_rules": [],
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "priority_policy": "help (1) > calculate (2) > fallback (99)",
+      "ambiguous": false,
+      "reason": "Input is empty or whitespace-only; routed via 'default->fallback' (priority 99) to handler 'fallback'.",
+      "simulated": true,
+      "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: '<empty>' (no live agent or LLM invoked)."
+    }
+  }
+]

@@ -1,0 +1,25 @@
+$ python3 -m unittest discover -s 03-agentic-design-patterns/applied-labs/r17-t056 -p "test_*.py"
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
+EXIT_CODE=0
+
+$ python3 -m unittest discover -s 03-agentic-design-patterns/applied-labs/r17-t056 -p "test_*.py" -v
+test_ambiguous_input_and_priority_independent_of_keyword_order (test_example.TestAgentComponentRouting.test_ambiguous_input_and_priority_independent_of_keyword_order) ... ok
+test_baseline_and_refactored_equivalence (test_example.TestAgentComponentRouting.test_baseline_and_refactored_equivalence) ... ok
+test_calculate_routing (test_example.TestAgentComponentRouting.test_calculate_routing) ... ok
+test_cli_single_input_and_compare_mode (test_example.TestAgentComponentRouting.test_cli_single_input_and_compare_mode) ... ok
+test_empty_and_whitespace_boundary_inputs (test_example.TestAgentComponentRouting.test_empty_and_whitespace_boundary_inputs) ... ok
+test_extracted_component_has_single_responsibility (test_example.TestAgentComponentRouting.test_extracted_component_has_single_responsibility) ... ok
+test_failure_cases_invalid_types_and_cli_arguments (test_example.TestAgentComponentRouting.test_failure_cases_invalid_types_and_cli_arguments) ... ok
+test_help_routing (test_example.TestAgentComponentRouting.test_help_routing) ... ok
+test_unknown_fallback_routing (test_example.TestAgentComponentRouting.test_unknown_fallback_routing) ... ok
+test_whole_word_keyword_boundaries (test_example.TestAgentComponentRouting.test_whole_word_keyword_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+OK
+EXIT_CODE=0

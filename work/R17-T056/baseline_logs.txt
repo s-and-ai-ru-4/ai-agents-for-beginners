@@ -1,0 +1,8 @@
+INFO:r17_t056.router:Routing decision: rule=help->support handler=support priority=1 matched=help->support
+INFO:r17_t056.router:Routing decision: rule=calculate->calculator handler=calculator priority=2 matched=calculate->calculator
+INFO:r17_t056.router:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator
+INFO:r17_t056.router:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator
+INFO:r17_t056.router:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none
+INFO:r17_t056.router:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none
+INFO:r17_t056.router:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none
+INFO:r17_t056.router:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none

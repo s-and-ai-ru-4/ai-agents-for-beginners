@@ -1,0 +1,116 @@
+{
+  "priority_policy": "help (1) > calculate (2) > fallback (99)",
+  "simulated": true,
+  "fixture_cases": [
+    {
+      "id": "help_basic",
+      "category": "normal",
+      "input": "I need help resetting my workspace configuration.",
+      "expected_matched_intents": ["help"],
+      "expected_matched_rules": ["help->support"],
+      "expected_selected_rule": "help->support",
+      "expected_selected_handler": "support",
+      "expected_priority": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "calculate_basic",
+      "category": "normal",
+      "input": "Please calculate the monthly total for 3 seats.",
+      "expected_matched_intents": ["calculate"],
+      "expected_matched_rules": ["calculate->calculator"],
+      "expected_selected_rule": "calculate->calculator",
+      "expected_selected_handler": "calculator",
+      "expected_priority": 2,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "ambiguous_help_first",
+      "category": "normal_ambiguous",
+      "input": "Can you help me calculate the travel budget?",
+      "expected_matched_intents": ["help", "calculate"],
+      "expected_matched_rules": ["help->support", "calculate->calculator"],
+      "expected_selected_rule": "help->support",
+      "expected_selected_handler": "support",
+      "expected_priority": 1,
+      "expected_ambiguous": true
+    },
+    {
+      "id": "ambiguous_calculate_first",
+      "category": "boundary_keyword_order",
+      "input": "Calculate the travel budget and help me check it.",
+      "expected_matched_intents": ["help", "calculate"],
+      "expected_matched_rules": ["help->support", "calculate->calculator"],
+      "expected_selected_rule": "help->support",
+      "expected_selected_handler": "support",
+      "expected_priority": 1,
+      "expected_ambiguous": true
+    },
+    {
+      "id": "unknown_general",
+      "category": "normal_fallback",
+      "input": "What is the weather forecast for tomorrow?",
+      "expected_matched_intents": [],
+      "expected_matched_rules": [],
+      "expected_selected_rule": "default->fallback",
+      "expected_selected_handler": "fallback",
+      "expected_priority": 99,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "boundary_substring_helpful",
+      "category": "boundary_whole_word",
+      "input": "That documentation was helpful, thanks!",
+      "expected_matched_intents": [],
+      "expected_matched_rules": [],
+      "expected_selected_rule": "default->fallback",
+      "expected_selected_handler": "fallback",
+      "expected_priority": 99,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "boundary_substring_recalculate",
+      "category": "boundary_whole_word",
+      "input": "Let us recalculate the estimate with a calculator.",
+      "expected_matched_intents": [],
+      "expected_matched_rules": [],
+      "expected_selected_rule": "default->fallback",
+      "expected_selected_handler": "fallback",
+      "expected_priority": 99,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "boundary_empty_whitespace",
+      "category": "boundary_empty",
+      "input": "   \t\n",
+      "expected_matched_intents": [],
+      "expected_matched_rules": [],
+      "expected_selected_rule": "default->fallback",
+      "expected_selected_handler": "fallback",
+      "expected_priority": 99,
+      "expected_ambiguous": false
+    }
+  ],
+  "cli_boundary_and_failure_cases": [
+    {
+      "id": "cli_empty_string",
+      "category": "boundary",
+      "args": ["--input", ""],
+      "expected_exit_code": 0,
+      "expected_selected_handler": "fallback"
+    },
+    {
+      "id": "cli_invalid_mode_flag",
+      "category": "failure",
+      "args": ["--mode", "invalid"],
+      "expected_exit_code_nonzero": true
+    },
+    {
+      "id": "api_non_string_input",
+      "category": "failure",
+      "input": null,
+      "expected_exception": "TypeError",
+      "expected_exit_code_nonzero": true
+    }
+  ]
+}
