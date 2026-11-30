@@ -148,3 +148,16 @@ After you learn to deploy agents in [Lesson 16](../16-deploying-scalable-agents/
 ## Next Lesson
 
 [Building Trustworthy AI Agents](../06-building-trustworthy-agents/README.md)
+
+## Applied Lab: Offline Lexical Retrieval Test Double (R17-T034)
+
+Local lexical test double only using the Python 3 standard library (`local_lexical_search_adapter` and `retrieve_with_attribution`); **not a production vector search**, and establishes no semantic embeddings, live vector index, external API, GPU, or distributed latency/scale behavior.
+
+- **Example:** [applied-labs/r17-t034/example.py](applied-labs/r17-t034/example.py)
+- **Tests:** [applied-labs/r17-t034/test_example.py](applied-labs/r17-t034/test_example.py)
+
+Command:
+python3 -m unittest discover -s 05-agentic-rag/applied-labs/r17-t034 -p "test_*.py"
+
+Expected output:
+Ran 5 tests ... OK
