@@ -1,0 +1,24 @@
+$ python3 -m unittest discover -s 18-securing-ai-agents/applied-labs/r17-t058 -p "test_*.py"
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK
+EXIT_CODE=0
+
+$ python3 -m unittest discover -s 18-securing-ai-agents/applied-labs/r17-t058 -p "test_*.py" -v
+test_changed_action_argument_invalidates_verification (test_example.TestTamperEvidentActionReceipts.test_changed_action_argument_invalidates_verification) ... ok
+test_cli_normal_boundary_failure_and_recovery (test_example.TestTamperEvidentActionReceipts.test_cli_normal_boundary_failure_and_recovery) ... ok
+test_empty_and_boundary_inputs (test_example.TestTamperEvidentActionReceipts.test_empty_and_boundary_inputs) ... ok
+test_failure_and_recovery_sequence (test_example.TestTamperEvidentActionReceipts.test_failure_and_recovery_sequence) ... ok
+test_invalid_and_malformed_receipts_rejected (test_example.TestTamperEvidentActionReceipts.test_invalid_and_malformed_receipts_rejected) ... ok
+test_missing_action_data_rejected (test_example.TestTamperEvidentActionReceipts.test_missing_action_data_rejected) ... ok
+test_reordered_json_keys_preserve_digest (test_example.TestTamperEvidentActionReceipts.test_reordered_json_keys_preserve_digest) ... ok
+test_valid_receipt_creation_and_verification (test_example.TestTamperEvidentActionReceipts.test_valid_receipt_creation_and_verification) ... ok
+test_worked_demo_regression (test_example.TestTamperEvidentActionReceipts.test_worked_demo_regression) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.019s
+
+OK
+EXIT_CODE=0

@@ -1,0 +1,164 @@
+{
+  "core_demo": {
+    "valid_receipt": {
+      "receipt_version": "r17-t058.sha256.v1",
+      "action": {
+        "action": "transfer",
+        "amount": 500,
+        "to": "A"
+      },
+      "canonical_json": "{\"action\":\"transfer\",\"amount\":500,\"to\":\"A\"}",
+      "digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "digest_algorithm": "SHA-256",
+      "integrity_only": true,
+      "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+      "simulated": true,
+      "simulation_note": "Local educational demonstration only, not a real payment system; no LLM, API key, or external service was invoked."
+    },
+    "valid_verification": {
+      "valid": true,
+      "canonical_json": "{\"action\":\"transfer\",\"amount\":500,\"to\":\"A\"}",
+      "actual_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "receipt_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "expected_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "digest_matches_receipt": true,
+      "matches_expected_digest": true,
+      "reason": "Canonical action SHA-256 digest matches expected receipt integrity.",
+      "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+      "simulated": true
+    },
+    "reordered_receipt": {
+      "receipt_version": "r17-t058.sha256.v1",
+      "action": {
+        "to": "A",
+        "amount": 500,
+        "action": "transfer"
+      },
+      "canonical_json": "{\"action\":\"transfer\",\"amount\":500,\"to\":\"A\"}",
+      "digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "digest_algorithm": "SHA-256",
+      "integrity_only": true,
+      "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+      "simulated": true,
+      "simulation_note": "Local educational demonstration only, not a real payment system; no LLM, API key, or external service was invoked."
+    },
+    "reordered_verification": {
+      "valid": true,
+      "canonical_json": "{\"action\":\"transfer\",\"amount\":500,\"to\":\"A\"}",
+      "actual_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "receipt_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "expected_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "digest_matches_receipt": true,
+      "matches_expected_digest": true,
+      "reason": "Canonical action SHA-256 digest matches expected receipt integrity.",
+      "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+      "simulated": true
+    },
+    "digests_equal_on_reordered_keys": true,
+    "tampered_verification": {
+      "valid": false,
+      "canonical_json": "{\"action\":\"transfer\",\"amount\":501,\"to\":\"A\"}",
+      "actual_digest": "sha256:ef2a9330d910a47a37453ff3ef7dd19105793f365d418c0d8a23f6f6eda66da6",
+      "receipt_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "expected_digest": "sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9",
+      "digest_matches_receipt": false,
+      "matches_expected_digest": false,
+      "reason": "Tampering detected: recomputed SHA-256 digest of action does not match receipt['digest'].",
+      "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+      "simulated": true
+    },
+    "failure_and_recovery": {
+      "total_steps": 3,
+      "accepted_count": 1,
+      "rejected_count": 2,
+      "recovered_after_failure": true,
+      "events": [
+        {
+          "step": 1,
+          "operation": "rejected_input",
+          "status": "rejected",
+          "error": {
+            "valid": false,
+            "error_type": "missing_action_field",
+            "message": "Action record must include a non-empty string 'action' field.",
+            "details": {
+              "keys_present": [
+                "amount",
+                "to"
+              ]
+            },
+            "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+            "simulated": true
+          }
+        },
+        {
+          "step": 2,
+          "operation": "rejected_input",
+          "status": "rejected",
+          "error": {
+            "valid": false,
+            "error_type": "missing_digest",
+            "message": "Receipt is missing required 'digest' field.",
+            "details": {
+              "keys_present": [
+                "action"
+              ]
+            },
+            "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+            "simulated": true
+          }
+        },
+        {
+          "step": 3,
+          "operation": "create_and_verify",
+          "status": "accepted",
+          "receipt": {
+            "receipt_version": "r17-t058.sha256.v1",
+            "action": {
+              "action": "transfer",
+              "amount": 250,
+              "to": "B"
+            },
+            "canonical_json": "{\"action\":\"transfer\",\"amount\":250,\"to\":\"B\"}",
+            "digest": "sha256:3281268a1bec7abe7cb8efd4328cb2a79d6ea9b4fc72598b1661567d38a6545f",
+            "digest_algorithm": "SHA-256",
+            "integrity_only": true,
+            "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+            "simulated": true,
+            "simulation_note": "Local educational demonstration only, not a real payment system; no LLM, API key, or external service was invoked."
+          },
+          "verification": {
+            "valid": true,
+            "canonical_json": "{\"action\":\"transfer\",\"amount\":250,\"to\":\"B\"}",
+            "actual_digest": "sha256:3281268a1bec7abe7cb8efd4328cb2a79d6ea9b4fc72598b1661567d38a6545f",
+            "receipt_digest": "sha256:3281268a1bec7abe7cb8efd4328cb2a79d6ea9b4fc72598b1661567d38a6545f",
+            "expected_digest": null,
+            "digest_matches_receipt": true,
+            "matches_expected_digest": true,
+            "reason": "Canonical action SHA-256 digest matches expected receipt integrity.",
+            "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+            "simulated": true
+          }
+        }
+      ],
+      "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+      "simulated": true
+    },
+    "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+    "simulated": true,
+    "simulation_note": "Local educational demonstration only, not a real payment system; no LLM, API key, or external service was invoked."
+  },
+  "empty_action_rejection": {
+    "valid": false,
+    "error_type": "empty_action",
+    "message": "Action record must not be empty; required field 'action' is missing.",
+    "details": {
+      "required_fields": [
+        "action"
+      ]
+    },
+    "authentication_warning": "SHA-256 detects content modification against a trusted expected digest only; it is NOT a digital signature and does NOT authenticate who created this receipt.",
+    "simulated": true
+  },
+  "all_expected_assertions_matched": true
+}
