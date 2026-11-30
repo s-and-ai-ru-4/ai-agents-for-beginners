@@ -1,0 +1,10 @@
+routing decision: {'request': 'I need help', 'matched_rules': ('help_keyword',), 'chosen_rule': 'help_keyword', 'handler': 'support', 'reason': 'single match'}
+routing decision: {'request': 'calculate 2 + 3', 'matched_rules': ('calculate_keyword',), 'chosen_rule': 'calculate_keyword', 'handler': 'calculator', 'reason': 'single match'}
+routing decision: {'request': 'what is the weather', 'matched_rules': (), 'chosen_rule': 'fallback_default', 'handler': 'fallback', 'reason': 'no rule matched'}
+routing decision: {'request': 'help me calculate 2 + 3', 'matched_rules': ('help_keyword', 'calculate_keyword'), 'chosen_rule': 'help_keyword', 'handler': 'support', 'reason': "ambiguous ['help_keyword', 'calculate_keyword']; priority picks help_keyword"}
+routing decision: {'request': '10 / 0', 'matched_rules': ('calculate_keyword',), 'chosen_rule': 'calculate_keyword', 'handler': 'calculator', 'reason': 'single match'}
+'I need help'                    -> support    rule=help_keyword       output=support: ticket opened for 'I need help'
+'calculate 2 + 3'                -> calculator rule=calculate_keyword  output=calculator: 5
+'what is the weather'            -> fallback   rule=fallback_default   output=fallback: sorry, I can't handle that request
+'help me calculate 2 + 3'        -> support    rule=help_keyword       output=support: ticket opened for 'help me calculate 2 + 3'
+'10 / 0'                         -> calculator rule=calculate_keyword  output=calculator: error: division by zero
