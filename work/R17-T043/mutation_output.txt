@@ -1,0 +1,39 @@
+mutation: '("help", "support"),\n    ("calculate", "calculator"),' -> '("calculate", "calculator"),\n    ("help", "support"),'
+
+......F.F.....
+======================================================================
+FAIL: test_ambiguous_follows_priority_and_logs_rule (test_example.ContractTests.test_ambiguous_follows_priority_and_logs_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp1vknw1jv/lab/test_example.py", line 33, in test_ambiguous_follows_priority_and_logs_rule
+    self.assertEqual(d.matched_rules, ("help", "calculate"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('calculate', 'help') != ('help', 'calculate')
+
+First differing element 0:
+'calculate'
+'help'
+
+- ('calculate', 'help')
++ ('help', 'calculate')
+
+======================================================================
+FAIL: test_fixture_table (test_example.ContractTests.test_fixture_table) (text='help me calculate my refund')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp1vknw1jv/lab/test_example.py", line 43, in test_fixture_table
+    self.assertEqual((d.handler, d.chosen_rule), (handler, rule))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('calculator', 'calculate') != ('support', 'help')
+
+First differing element 0:
+'calculator'
+'support'
+
+- ('calculator', 'calculate')
++ ('support', 'help')
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+FAILED (failures=2)

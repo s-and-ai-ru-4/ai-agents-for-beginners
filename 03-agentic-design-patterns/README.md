@@ -92,6 +92,15 @@ Imagine you are designing a Travel Agent, here is how you could think about usin
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
+## Applied lab: transparent intent routing
+
+[Applied lab R17-T043](./applied-labs/r17-t043/README.md) applies *embrace uncertainty but establish trust* to a small router. `help` goes to `support`, `calculate` goes to `calculator`, and anything else goes to `fallback`. An ambiguous request follows the documented priority (`help` before `calculate`), and every decision is written to an audit log. Intent detection sits behind a callable interface with a deterministic local adapter. **Simulation only:** no model or service is called; Python 3 standard library.
+
+- Fixture: `"help me calculate my refund"` → detected `help`, `calculate` → rule `help` → handler `support`.
+- Run: `python3 03-agentic-design-patterns/applied-labs/r17-t043/example.py` (ends with `all cases agree`).
+- Check: `python3 -m unittest discover -s 03-agentic-design-patterns/applied-labs/r17-t043 -p "test_*.py"` (14 tests, `OK`).
+- Limits: the keyword adapter says nothing about a real service's accuracy, latency, rate limits or authentication.
+
 ## Got More Questions about AI Agentic Design Patterns?
 
 Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.

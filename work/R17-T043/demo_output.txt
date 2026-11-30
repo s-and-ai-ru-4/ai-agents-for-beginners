@@ -1,0 +1,8 @@
+R17-T043 intent routing (simulation; local keyword adapter, no real service)
+'I need help with my booking'      expected=support    actual=support    rule=help      yes  (single rule matched)
+'please calculate 2 + 3'           expected=calculator actual=calculator rule=calculate yes  (single rule matched)
+'what is the weather in Paris'     expected=fallback   actual=fallback   rule=None      yes  (no rule for detected intents [])
+'help me calculate my refund'      expected=support    actual=support    rule=help      yes  (ambiguous ['help', 'calculate']; priority picks 'help')
+''                                 expected=fallback   actual=fallback   rule=None      yes  (no rule for detected intents [])
+audit log entries: 5
+all cases agree

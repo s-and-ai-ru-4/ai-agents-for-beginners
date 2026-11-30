@@ -1,0 +1,19 @@
+test_detector_failure_routes_to_fallback_and_is_logged (test_example.AdapterTests.test_detector_failure_routes_to_fallback_and_is_logged) ... ok
+test_detector_returns_unknown_intent (test_example.AdapterTests.test_detector_returns_unknown_intent) ... ok
+test_local_adapter_is_deterministic (test_example.AdapterTests.test_local_adapter_is_deterministic) ... ok
+test_substituted_detector_is_used (test_example.AdapterTests.test_substituted_detector_is_used) ... ok
+test_changing_priority_changes_the_choice (test_example.AuditTests.test_changing_priority_changes_the_choice) ... ok
+test_every_request_is_recorded_in_order (test_example.AuditTests.test_every_request_is_recorded_in_order) ... ok
+test_ambiguous_follows_priority_and_logs_rule (test_example.ContractTests.test_ambiguous_follows_priority_and_logs_rule) ... ok
+test_calculate_goes_to_calculator (test_example.ContractTests.test_calculate_goes_to_calculator) ... ok
+test_fixture_table (test_example.ContractTests.test_fixture_table) ... ok
+test_help_goes_to_support (test_example.ContractTests.test_help_goes_to_support) ... ok
+test_unknown_goes_to_fallback (test_example.ContractTests.test_unknown_goes_to_fallback) ... ok
+test_empty_request_falls_back (test_example.FailureTests.test_empty_request_falls_back) ... ok
+test_non_string_request_rejected (test_example.FailureTests.test_non_string_request_rejected) ... ok
+test_wrong_expectation_is_detected (test_example.FailureTests.test_wrong_expectation_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.000s
+
+OK
