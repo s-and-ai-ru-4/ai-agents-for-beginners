@@ -1,0 +1,5 @@
+{'step': 1, 'action': {'tool': 'read', 'args': {'path': 'notes/a.txt'}}, 'decision': 'allowed', 'reason': 'ok', 'executed_so_far': 1, 'rejected_so_far': 0}
+{'step': 2, 'action': {'tool': 'delete', 'args': {'path': 'notes/a.txt'}}, 'decision': 'rejected', 'reason': 'tool_not_allowed:delete', 'executed_so_far': 1, 'rejected_so_far': 1}
+{'step': 3, 'action': {'tool': 'read', 'args': {}}, 'decision': 'rejected', 'reason': 'missing_required_arg:path', 'executed_so_far': 1, 'rejected_so_far': 2}
+outputs: ['stub:read:notes/a.txt']
+executor calls: 1

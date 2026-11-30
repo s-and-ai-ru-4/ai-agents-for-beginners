@@ -1,0 +1,23 @@
+test_wrong_expected_result_fails_suite (test_example.TestDeliberateFailure) ... skipped 'meta-test: avoid recursion'
+test_empty_input (test_example.TestPolicy) ... ok
+test_expected_table (test_example.TestPolicy) ... test_fixture_outcomes (test_example.TestPolicy) ... ok
+test_invariant_trace_determines_output (test_example.TestPolicy) ... ok
+test_rejected_never_reach_executor (test_example.TestPolicy) ... ok
+test_state_trace_counters_monotonic (test_example.TestPolicy) ... ok
+
+======================================================================
+FAIL: test_expected_table (test_example.TestPolicy) (action={'tool': 'delete', 'args': {'path': 'notes/a.txt'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hasratmarwaha/ai-agents-for-beginners/06-building-trustworthy-agents/applied-labs/r17-t053/test_example.py", line 34, in test_expected_table
+    self.assertEqual("allowed" if ok else "rejected", decision)
+AssertionError: 'rejected' != 'allowed'
+- rejected
++ allowed
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=1, skipped=1)
+exit code: 1
