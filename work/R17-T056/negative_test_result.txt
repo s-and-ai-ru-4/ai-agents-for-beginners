@@ -1,0 +1,76 @@
+=== Negative Test: Deliberate Wrong Handler (help -> calculator instead of support) ===
+test_ambiguous_input_and_priority_independent_of_keyword_order (test_example.TestAgentComponentRouting.test_ambiguous_input_and_priority_independent_of_keyword_order) ... FAIL
+test_baseline_and_refactored_equivalence (test_example.TestAgentComponentRouting.test_baseline_and_refactored_equivalence) ... FAIL
+test_calculate_routing (test_example.TestAgentComponentRouting.test_calculate_routing) ... ok
+test_cli_single_input_and_compare_mode (test_example.TestAgentComponentRouting.test_cli_single_input_and_compare_mode) ... FAIL
+test_empty_and_whitespace_boundary_inputs (test_example.TestAgentComponentRouting.test_empty_and_whitespace_boundary_inputs) ... ok
+test_extracted_component_has_single_responsibility (test_example.TestAgentComponentRouting.test_extracted_component_has_single_responsibility) ... ok
+test_failure_cases_invalid_types_and_cli_arguments (test_example.TestAgentComponentRouting.test_failure_cases_invalid_types_and_cli_arguments) ... ok
+test_help_routing (test_example.TestAgentComponentRouting.test_help_routing) ... 
+  test_help_routing (test_example.TestAgentComponentRouting.test_help_routing) (text='I need help resetting my workspace configuration.') ... FAIL
+  test_help_routing (test_example.TestAgentComponentRouting.test_help_routing) (text='HELP! My deployment failed.') ... FAIL
+test_unknown_fallback_routing (test_example.TestAgentComponentRouting.test_unknown_fallback_routing) ... ok
+test_whole_word_keyword_boundaries (test_example.TestAgentComponentRouting.test_whole_word_keyword_boundaries) ... ok
+
+======================================================================
+FAIL: test_ambiguous_input_and_priority_independent_of_keyword_order (test_example.TestAgentComponentRouting.test_ambiguous_input_and_priority_independent_of_keyword_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t056/test_example.py", line 94, in test_ambiguous_input_and_priority_independent_of_keyword_order
+    self.assertEqual(rec["selected_handler"], "support")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'calculator' != 'support'
+- calculator
++ support
+
+
+======================================================================
+FAIL: test_baseline_and_refactored_equivalence (test_example.TestAgentComponentRouting.test_baseline_and_refactored_equivalence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t056/test_example.py", line 211, in test_baseline_and_refactored_equivalence
+    self.assertTrue(comparison["all_records_equal"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_cli_single_input_and_compare_mode (test_example.TestAgentComponentRouting.test_cli_single_input_and_compare_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t056/test_example.py", line 189, in test_cli_single_input_and_compare_mode
+    self.assertEqual(payload["selected_handler"], "support")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'calculator' != 'support'
+- calculator
++ support
+
+
+======================================================================
+FAIL: test_help_routing (test_example.TestAgentComponentRouting.test_help_routing) (text='I need help resetting my workspace configuration.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t056/test_example.py", line 37, in test_help_routing
+    self.assertEqual(record["selected_handler"], "support")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'calculator' != 'support'
+- calculator
++ support
+
+
+======================================================================
+FAIL: test_help_routing (test_example.TestAgentComponentRouting.test_help_routing) (text='HELP! My deployment failed.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t056/test_example.py", line 37, in test_help_routing
+    self.assertEqual(record["selected_handler"], "support")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'calculator' != 'support'
+- calculator
++ support
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.029s
+
+FAILED (failures=5)
+EXIT_CODE=1

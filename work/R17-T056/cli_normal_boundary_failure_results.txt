@@ -1,0 +1,130 @@
+=== Case 1 (Normal / Ambiguous README Example Invocation) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py --input "Can you help me calculate the travel budget?"
+INFO:r17_t056.router:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator
+{
+  "input": "Can you help me calculate the travel budget?",
+  "normalized_input": "can you help me calculate the travel budget?",
+  "matched_intents": [
+    "help",
+    "calculate"
+  ],
+  "matched_rules": [
+    "help->support",
+    "calculate->calculator"
+  ],
+  "selected_rule": "help->support",
+  "selected_handler": "support",
+  "priority": 1,
+  "priority_policy": "help (1) > calculate (2) > fallback (99)",
+  "ambiguous": true,
+  "reason": "Ambiguous input matched multiple intents ['help', 'calculate']; resolved using priority policy 'help (1) > calculate (2) > fallback (99)' to select rule 'help->support' and handler 'support'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED support handler] Support stub accepted request: 'can you help me calculate the travel budget?' (no live agent or LLM invoked)."
+}
+EXIT_CODE=0
+
+=== Case 2 (Normal / Calculate) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py --input "Please calculate the monthly total for 3 seats."
+INFO:r17_t056.router:Routing decision: rule=calculate->calculator handler=calculator priority=2 matched=calculate->calculator
+{
+  "input": "Please calculate the monthly total for 3 seats.",
+  "normalized_input": "please calculate the monthly total for 3 seats.",
+  "matched_intents": [
+    "calculate"
+  ],
+  "matched_rules": [
+    "calculate->calculator"
+  ],
+  "selected_rule": "calculate->calculator",
+  "selected_handler": "calculator",
+  "priority": 2,
+  "priority_policy": "help (1) > calculate (2) > fallback (99)",
+  "ambiguous": false,
+  "reason": "Matched whole-word intent 'calculate'; selected rule 'calculate->calculator' (priority 2) and handler 'calculator'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED calculator handler] Calculator stub accepted request: 'please calculate the monthly total for 3 seats.' (no expression evaluator, model, or external service invoked)."
+}
+EXIT_CODE=0
+
+=== Case 3 (Boundary / Keyword Order Reversed) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py --input "Calculate the travel budget and help me check it."
+INFO:r17_t056.router:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator
+{
+  "input": "Calculate the travel budget and help me check it.",
+  "normalized_input": "calculate the travel budget and help me check it.",
+  "matched_intents": [
+    "help",
+    "calculate"
+  ],
+  "matched_rules": [
+    "help->support",
+    "calculate->calculator"
+  ],
+  "selected_rule": "help->support",
+  "selected_handler": "support",
+  "priority": 1,
+  "priority_policy": "help (1) > calculate (2) > fallback (99)",
+  "ambiguous": true,
+  "reason": "Ambiguous input matched multiple intents ['help', 'calculate']; resolved using priority policy 'help (1) > calculate (2) > fallback (99)' to select rule 'help->support' and handler 'support'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED support handler] Support stub accepted request: 'calculate the travel budget and help me check it.' (no live agent or LLM invoked)."
+}
+EXIT_CODE=0
+
+=== Case 4 (Boundary / Whole-word Non-match: helpful) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py --input "That documentation was helpful, thanks!"
+INFO:r17_t056.router:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none
+{
+  "input": "That documentation was helpful, thanks!",
+  "normalized_input": "that documentation was helpful, thanks!",
+  "matched_intents": [],
+  "matched_rules": [],
+  "selected_rule": "default->fallback",
+  "selected_handler": "fallback",
+  "priority": 99,
+  "priority_policy": "help (1) > calculate (2) > fallback (99)",
+  "ambiguous": false,
+  "reason": "No known whole-word intent matched; routed via 'default->fallback' (priority 99) to handler 'fallback'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: 'that documentation was helpful, thanks!' (no live agent or LLM invoked)."
+}
+EXIT_CODE=0
+
+=== Case 5 (Boundary / Empty String) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py --input ""
+INFO:r17_t056.router:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none
+{
+  "input": "",
+  "normalized_input": "",
+  "matched_intents": [],
+  "matched_rules": [],
+  "selected_rule": "default->fallback",
+  "selected_handler": "fallback",
+  "priority": 99,
+  "priority_policy": "help (1) > calculate (2) > fallback (99)",
+  "ambiguous": false,
+  "reason": "Input is empty or whitespace-only; routed via 'default->fallback' (priority 99) to handler 'fallback'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: '<empty>' (no live agent or LLM invoked)."
+}
+EXIT_CODE=0
+
+=== Case 6 (Failure / Invalid CLI Flag --mode invalid) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py --mode invalid
+usage: example.py [-h] [--input REQUEST_TEXT]
+                  [--mode {refactored,baseline,compare}]
+example.py: error: argument --mode: invalid choice: 'invalid' (choose from 'refactored', 'baseline', 'compare')
+EXIT_CODE=2
+
+=== Case 7 (Failure / Non-string Input TypeError) ===
+$ python3 -c 'import sys; sys.path.insert(0, "03-agentic-design-patterns/applied-labs/r17-t056"); import example; example.route_request(None)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.insert(0, "03-agentic-design-patterns/applied-labs/r17-t056"); import example; example.route_request(None)
+                                                                                                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t056/example.py", line 217, in route_request
+    decision = resolve_routing_rule(request_text)
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t056/example.py", line 110, in resolve_routing_rule
+    raise TypeError("request_text must be a str")
+TypeError: request_text must be a str
+EXIT_CODE=1

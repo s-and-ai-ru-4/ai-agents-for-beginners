@@ -91,6 +91,27 @@ Imagine you are designing a Travel Agent, here is how you could think about usin
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
+### Applied Lab: Deterministic Agent-Component Routing (R17-T056)
+
+- Lab guide & code: [Applied Lab README](./applied-labs/r17-t056/README.md) · [example.py](./applied-labs/r17-t056/example.py) · [test_example.py](./applied-labs/r17-t056/test_example.py)
+- **What it demonstrates:** A local Python standard-library example extending Lesson 03's transparency, ambiguity, and Single Responsibility principles. It routes requests using explicit whole-word rules (`help` → `support`, `calculate` → `calculator`, unknown/empty → `fallback`), resolves ambiguous dual-keyword requests with a documented priority rule (`help (1) > calculate (2) > fallback (99)`) independent of keyword order, logs the chosen rule, returns an auditable decision record, and refactors intent rule resolution (`resolve_routing_rule`) out of the baseline router while preserving identical behavior.
+- **Prerequisites:** Python 3.12+ standard library and a local checkout only (no API keys, model downloads, GPU, or external services).
+- **Simulated behavior & scope limits:** All handlers (`support`, `calculator`, `fallback`) are deterministic local simulations labeled `[SIMULATED ...]`; this lab is **not** a real AI agent or LLM and performs no natural-language reasoning beyond exact whole-word keyword matching.
+- **Example invocation & fixture output:**
+
+  ```bash
+  python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py --input "Can you help me calculate the travel budget?"
+  ```
+
+  Expected decision summary (handler output is simulated): `selected_rule="help->support"`, `selected_handler="support"`, `priority=1`, `ambiguous=true`, `matched_intents=["help", "calculate"]`, `simulated=true`, and log `INFO:r17_t056.router:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator`.
+
+- **Run all fixtures & unit tests:**
+
+  ```bash
+  python3 03-agentic-design-patterns/applied-labs/r17-t056/example.py
+  python3 -m unittest discover -s 03-agentic-design-patterns/applied-labs/r17-t056 -p "test_*.py"
+  ```
+
 
 ## Got More Questions about AI Agentic Design Patterns?
 

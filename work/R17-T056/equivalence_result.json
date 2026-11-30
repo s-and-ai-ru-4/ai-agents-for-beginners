@@ -1,0 +1,128 @@
+{
+  "total_cases": 8,
+  "all_records_equal": true,
+  "all_logs_equal": true,
+  "all_equivalent": true,
+  "cases": [
+    {
+      "id": "help_basic",
+      "input": "I need help resetting my workspace configuration.",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "help->support",
+      "selected_handler": "support",
+      "priority": 1,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=help->support handler=support priority=1 matched=help->support"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=help->support handler=support priority=1 matched=help->support"
+      ]
+    },
+    {
+      "id": "calculate_basic",
+      "input": "Please calculate the monthly total for 3 seats.",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "calculate->calculator",
+      "selected_handler": "calculator",
+      "priority": 2,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=calculate->calculator handler=calculator priority=2 matched=calculate->calculator"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=calculate->calculator handler=calculator priority=2 matched=calculate->calculator"
+      ]
+    },
+    {
+      "id": "ambiguous_help_first",
+      "input": "Can you help me calculate the travel budget?",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "help->support",
+      "selected_handler": "support",
+      "priority": 1,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator"
+      ]
+    },
+    {
+      "id": "ambiguous_calculate_first",
+      "input": "Calculate the travel budget and help me check it.",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "help->support",
+      "selected_handler": "support",
+      "priority": 1,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=help->support handler=support priority=1 matched=help->support,calculate->calculator"
+      ]
+    },
+    {
+      "id": "unknown_general",
+      "input": "What is the weather forecast for tomorrow?",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ]
+    },
+    {
+      "id": "boundary_substring_helpful",
+      "input": "That documentation was helpful, thanks!",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ]
+    },
+    {
+      "id": "boundary_substring_recalculate",
+      "input": "Let us recalculate the estimate with a calculator.",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ]
+    },
+    {
+      "id": "boundary_empty_whitespace",
+      "input": "   \t\n",
+      "records_equal": true,
+      "logs_equal": true,
+      "selected_rule": "default->fallback",
+      "selected_handler": "fallback",
+      "priority": 99,
+      "baseline_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ],
+      "refactored_logs": [
+        "INFO:Routing decision: rule=default->fallback handler=fallback priority=99 matched=none"
+      ]
+    }
+  ]
+}
