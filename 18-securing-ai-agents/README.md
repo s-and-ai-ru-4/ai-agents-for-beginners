@@ -374,6 +374,27 @@ Open `code_samples/18-signed-receipts.ipynb` and complete all four sections:
 
 **Stretch challenge 2:** SHA-256-hash two of your receipts together (concatenate their canonical bytes in a deterministic order) and embed the resulting digest as a new field on a third receipt before signing it. Verify that all three receipts still round-trip. You have just built a one-step inclusion proof: anyone holding the third receipt can prove the first two existed at the time it was signed, without needing to reveal their contents. This is the pattern that selective-disclosure receipts use at scale (Merkle commitments, RFC 6962).
 
+### Applied Lab: Tamper-Evident Action Receipts — Failure and Recovery (R17-T058)
+
+- Lab guide & code: [Applied Lab README](./applied-labs/r17-t058/README.md) · [example.py](./applied-labs/r17-t058/example.py) · [test_example.py](./applied-labs/r17-t058/test_example.py)
+- **What it demonstrates:** A zero-dependency Python 3 standard-library (`json` + `hashlib`) lab covering canonical JSON serialization, SHA-256 digest integrity checks, detection of tampered arguments (`amount: 500` → `501`), clear rejection of missing/malformed inputs, and clean recovery on subsequent valid inputs.
+- **Prerequisites:** Python 3.12+ standard library and a local checkout only (no PyNaCl, API keys, model downloads, GPU, or external services).
+- **Important limitation & simulated scope:** This is a local educational demonstration (`simulated: true`), **not** a real payment system. A bare SHA-256 digest checks content integrity only against a trusted expected digest; it is **not** a digital signature and does **not** authenticate who created a receipt.
+- **Example invocation & fixture output:**
+
+  ```bash
+  python3 18-securing-ai-agents/applied-labs/r17-t058/example.py --action-json '{"action": "transfer", "amount": 500, "to": "A"}'
+  ```
+
+  Produces canonical JSON `{"action":"transfer","amount":500,"to":"A"}` and digest `sha256:f5b0adb62704e439ac6afbe8b66971326c506222466837ad3a50be1abd9cb4d9` (identical when JSON keys are reordered as `{"to": "A", "amount": 500, "action": "transfer"}`; rejected if `amount` is tampered to `501`).
+
+- **Run full failure/recovery demo & automated tests:**
+
+  ```bash
+  python3 18-securing-ai-agents/applied-labs/r17-t058/example.py
+  python3 -m unittest discover -s 18-securing-ai-agents/applied-labs/r17-t058 -p "test_*.py"
+  ```
+
 ## Conclusion
 
 Cryptographic receipts give AI agents an audit trail that is:
