@@ -1,0 +1,132 @@
+=== Negative Experiment: Temporary Defect (reversed execution_order via insert(0, current)) ===
+$ python3 -m unittest discover -s 08-multi-agent/applied-labs/r17-t057 -p "test_*.py" -v
+test_cli_normal_boundary_and_failure_modes (test_example.TestDependencyPlanValidation.test_cli_normal_boundary_and_failure_modes) ... FAIL
+test_cycle_detection_two_node_three_node_and_self_loop (test_example.TestDependencyPlanValidation.test_cycle_detection_two_node_three_node_and_self_loop) ... ok
+test_duplicate_task_ids_rejected (test_example.TestDependencyPlanValidation.test_duplicate_task_ids_rejected) ... ok
+test_empty_plan_boundary (test_example.TestDependencyPlanValidation.test_empty_plan_boundary) ... ok
+test_independent_tasks_are_deterministic (test_example.TestDependencyPlanValidation.test_independent_tasks_are_deterministic) ... FAIL
+test_invalid_inputs_and_taskspec_support (test_example.TestDependencyPlanValidation.test_invalid_inputs_and_taskspec_support) ... FAIL
+test_missing_dependency_checked_before_cycle_ordering (test_example.TestDependencyPlanValidation.test_missing_dependency_checked_before_cycle_ordering) ... ok
+test_missing_dependency_reports_task_and_missing_id (test_example.TestDependencyPlanValidation.test_missing_dependency_reports_task_and_missing_id) ... ok
+test_multiple_dependencies_diamond_and_duplicate_dep_entries (test_example.TestDependencyPlanValidation.test_multiple_dependencies_diamond_and_duplicate_dep_entries) ... FAIL
+test_partial_prefix_before_cycle_still_rejects_entire_plan (test_example.TestDependencyPlanValidation.test_partial_prefix_before_cycle_still_rejects_entire_plan) ... ok
+test_valid_chain_a_b_c (test_example.TestDependencyPlanValidation.test_valid_chain_a_b_c) ... FAIL
+test_worked_core_demo_regression (test_example.TestDependencyPlanValidation.test_worked_core_demo_regression) ... FAIL
+
+======================================================================
+FAIL: test_cli_normal_boundary_and_failure_modes (test_example.TestDependencyPlanValidation.test_cli_normal_boundary_and_failure_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/08-multi-agent/applied-labs/r17-t057/test_example.py", line 179, in test_cli_normal_boundary_and_failure_modes
+    self.assertEqual(json.loads(out_valid.getvalue())["execution_order"], ["A", "B", "C"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'B', 'A'] != ['A', 'B', 'C']
+
+First differing element 0:
+'C'
+'A'
+
+- ['C', 'B', 'A']
+?   ^         ^
+
++ ['A', 'B', 'C']
+?   ^         ^
+
+
+======================================================================
+FAIL: test_independent_tasks_are_deterministic (test_example.TestDependencyPlanValidation.test_independent_tasks_are_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/08-multi-agent/applied-labs/r17-t057/test_example.py", line 40, in test_independent_tasks_are_deterministic
+    self.assertEqual(result["execution_order"], ["A", "B", "C"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'B', 'A'] != ['A', 'B', 'C']
+
+First differing element 0:
+'C'
+'A'
+
+- ['C', 'B', 'A']
+?   ^         ^
+
++ ['A', 'B', 'C']
+?   ^         ^
+
+
+======================================================================
+FAIL: test_invalid_inputs_and_taskspec_support (test_example.TestDependencyPlanValidation.test_invalid_inputs_and_taskspec_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/08-multi-agent/applied-labs/r17-t057/test_example.py", line 158, in test_invalid_inputs_and_taskspec_support
+    self.assertEqual(spec_result["execution_order"], ["A", "B"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['B', 'A'] != ['A', 'B']
+
+First differing element 0:
+'B'
+'A'
+
+- ['B', 'A']
++ ['A', 'B']
+
+======================================================================
+FAIL: test_multiple_dependencies_diamond_and_duplicate_dep_entries (test_example.TestDependencyPlanValidation.test_multiple_dependencies_diamond_and_duplicate_dep_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/08-multi-agent/applied-labs/r17-t057/test_example.py", line 46, in test_multiple_dependencies_diamond_and_duplicate_dep_entries
+    self.assertEqual(diamond_result["execution_order"], ["A", "B", "C", "D"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['D', 'C', 'B', 'A'] != ['A', 'B', 'C', 'D']
+
+First differing element 0:
+'D'
+'A'
+
+- ['D', 'C', 'B', 'A']
++ ['A', 'B', 'C', 'D']
+
+======================================================================
+FAIL: test_valid_chain_a_b_c (test_example.TestDependencyPlanValidation.test_valid_chain_a_b_c)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/08-multi-agent/applied-labs/r17-t057/test_example.py", line 26, in test_valid_chain_a_b_c
+    self.assertEqual(result["execution_order"], ["A", "B", "C"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'B', 'A'] != ['A', 'B', 'C']
+
+First differing element 0:
+'C'
+'A'
+
+- ['C', 'B', 'A']
+?   ^         ^
+
++ ['A', 'B', 'C']
+?   ^         ^
+
+
+======================================================================
+FAIL: test_worked_core_demo_regression (test_example.TestDependencyPlanValidation.test_worked_core_demo_regression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/avigarg/ai-agents-for-beginners/08-multi-agent/applied-labs/r17-t057/test_example.py", line 163, in test_worked_core_demo_regression
+    self.assertEqual(demo["valid_chain"]["execution_order"], ["A", "B", "C"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C', 'B', 'A'] != ['A', 'B', 'C']
+
+First differing element 0:
+'C'
+'A'
+
+- ['C', 'B', 'A']
+?   ^         ^
+
++ ['A', 'B', 'C']
+?   ^         ^
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+FAILED (failures=6)
+EXIT_CODE=1
