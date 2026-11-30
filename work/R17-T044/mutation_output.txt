@@ -1,0 +1,490 @@
+mutation: 'deque(maxlen=capacity)' -> 'deque(maxlen=capacity + 1)'
+
+F......FFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_a_b_c_d_retains_b_c_d (test_example.ContractTests.test_a_b_c_d_retains_b_c_d)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 20, in test_a_b_c_d_retains_b_c_d
+    self.assertEqual(memory.snapshot(), ["B", "C", "D"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A', 'B', 'C', 'D'] != ['B', 'C', 'D']
+
+First differing element 0:
+'A'
+'B'
+
+First list contains 1 additional elements.
+First extra element 3:
+'D'
+
+- ['A', 'B', 'C', 'D']
+?  -----
+
++ ['B', 'C', 'D']
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=1, n=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 1: state ['r0', 'r1'] != ['r1']", 'step 1: 2 records > capacity 1'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+"step 1: state ['r0', 'r1'] != ['r1']"
+
+- ["step 1: state ['r0', 'r1'] != ['r1']", 'step 1: 2 records > capacity 1']
++ []
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=1, n=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 1: state ['r0', 'r1'] != ['r1']", '[133 chars]r1'"] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+"step 1: state ['r0', 'r1'] != ['r1']"
+
++ []
+- ["step 1: state ['r0', 'r1'] != ['r1']",
+-  'step 1: 2 records > capacity 1',
+-  "step 2: state ['r1', 'r2'] != ['r2']",
+-  'step 2: 2 records > capacity 1',
+-  "step 2: evicted None != 'r1'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=1, n=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 1: state ['r0', 'r1'] != ['r1']", '[239 chars]r2'"] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+"step 1: state ['r0', 'r1'] != ['r1']"
+
++ []
+- ["step 1: state ['r0', 'r1'] != ['r1']",
+-  'step 1: 2 records > capacity 1',
+-  "step 2: state ['r1', 'r2'] != ['r2']",
+-  'step 2: 2 records > capacity 1',
+-  "step 2: evicted None != 'r1'",
+-  "step 3: state ['r2', 'r3'] != ['r3']",
+-  'step 3: 2 records > capacity 1',
+-  "step 3: evicted None != 'r2'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=1, n=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 1: state ['r0', 'r1'] != ['r1']", '[345 chars]r3'"] != []
+
+First list contains 11 additional elements.
+First extra element 0:
+"step 1: state ['r0', 'r1'] != ['r1']"
+
++ []
+- ["step 1: state ['r0', 'r1'] != ['r1']",
+-  'step 1: 2 records > capacity 1',
+-  "step 2: state ['r1', 'r2'] != ['r2']",
+-  'step 2: 2 records > capacity 1',
+-  "step 2: evicted None != 'r1'",
+-  "step 3: state ['r2', 'r3'] != ['r3']",
+-  'step 3: 2 records > capacity 1',
+-  "step 3: evicted None != 'r2'",
+-  "step 4: state ['r3', 'r4'] != ['r4']",
+-  'step 4: 2 records > capacity 1',
+-  "step 4: evicted None != 'r3'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=1, n=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 1: state ['r0', 'r1'] != ['r1']", '[451 chars]r4'"] != []
+
+First list contains 14 additional elements.
+First extra element 0:
+"step 1: state ['r0', 'r1'] != ['r1']"
+
++ []
+- ["step 1: state ['r0', 'r1'] != ['r1']",
+-  'step 1: 2 records > capacity 1',
+-  "step 2: state ['r1', 'r2'] != ['r2']",
+-  'step 2: 2 records > capacity 1',
+-  "step 2: evicted None != 'r1'",
+-  "step 3: state ['r2', 'r3'] != ['r3']",
+-  'step 3: 2 records > capacity 1',
+-  "step 3: evicted None != 'r2'",
+-  "step 4: state ['r3', 'r4'] != ['r4']",
+-  'step 4: 2 records > capacity 1',
+-  "step 4: evicted None != 'r3'",
+-  "step 5: state ['r4', 'r5'] != ['r5']",
+-  'step 5: 2 records > capacity 1',
+-  "step 5: evicted None != 'r4'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=1, n=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 1: state ['r0', 'r1'] != ['r1']", '[557 chars]r5'"] != []
+
+First list contains 17 additional elements.
+First extra element 0:
+"step 1: state ['r0', 'r1'] != ['r1']"
+
+Diff is 660 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=1, n=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 1: state ['r0', 'r1'] != ['r1']", '[663 chars]r6'"] != []
+
+First list contains 20 additional elements.
+First extra element 0:
+"step 1: state ['r0', 'r1'] != ['r1']"
+
+Diff is 775 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=2, n=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 2: state ['r0', 'r1', 'r2'] != ['r1[39 chars]y 2'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+"step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']"
+
++ []
+- ["step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']",
+-  'step 2: 3 records > capacity 2']
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=2, n=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 2: state ['r0', 'r1', 'r2'] != ['r1[157 chars]r1'"] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+"step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']"
+
++ []
+- ["step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']",
+-  'step 2: 3 records > capacity 2',
+-  "step 3: state ['r1', 'r2', 'r3'] != ['r2', 'r3']",
+-  'step 3: 3 records > capacity 2',
+-  "step 3: evicted None != 'r1'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=2, n=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 2: state ['r0', 'r1', 'r2'] != ['r1[275 chars]r2'"] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+"step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']"
+
++ []
+- ["step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']",
+-  'step 2: 3 records > capacity 2',
+-  "step 3: state ['r1', 'r2', 'r3'] != ['r2', 'r3']",
+-  'step 3: 3 records > capacity 2',
+-  "step 3: evicted None != 'r1'",
+-  "step 4: state ['r2', 'r3', 'r4'] != ['r3', 'r4']",
+-  'step 4: 3 records > capacity 2',
+-  "step 4: evicted None != 'r2'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=2, n=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 2: state ['r0', 'r1', 'r2'] != ['r1[393 chars]r3'"] != []
+
+First list contains 11 additional elements.
+First extra element 0:
+"step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']"
+
++ []
+- ["step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']",
+-  'step 2: 3 records > capacity 2',
+-  "step 3: state ['r1', 'r2', 'r3'] != ['r2', 'r3']",
+-  'step 3: 3 records > capacity 2',
+-  "step 3: evicted None != 'r1'",
+-  "step 4: state ['r2', 'r3', 'r4'] != ['r3', 'r4']",
+-  'step 4: 3 records > capacity 2',
+-  "step 4: evicted None != 'r2'",
+-  "step 5: state ['r3', 'r4', 'r5'] != ['r4', 'r5']",
+-  'step 5: 3 records > capacity 2',
+-  "step 5: evicted None != 'r3'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=2, n=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 2: state ['r0', 'r1', 'r2'] != ['r1[511 chars]r4'"] != []
+
+First list contains 14 additional elements.
+First extra element 0:
+"step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']"
+
++ []
+- ["step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']",
+-  'step 2: 3 records > capacity 2',
+-  "step 3: state ['r1', 'r2', 'r3'] != ['r2', 'r3']",
+-  'step 3: 3 records > capacity 2',
+-  "step 3: evicted None != 'r1'",
+-  "step 4: state ['r2', 'r3', 'r4'] != ['r3', 'r4']",
+-  'step 4: 3 records > capacity 2',
+-  "step 4: evicted None != 'r2'",
+-  "step 5: state ['r3', 'r4', 'r5'] != ['r4', 'r5']",
+-  'step 5: 3 records > capacity 2',
+-  "step 5: evicted None != 'r3'",
+-  "step 6: state ['r4', 'r5', 'r6'] != ['r5', 'r6']",
+-  'step 6: 3 records > capacity 2',
+-  "step 6: evicted None != 'r4'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=2, n=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 2: state ['r0', 'r1', 'r2'] != ['r1[629 chars]r5'"] != []
+
+First list contains 17 additional elements.
+First extra element 0:
+"step 2: state ['r0', 'r1', 'r2'] != ['r1', 'r2']"
+
+Diff is 732 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=3, n=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 3: state ['r0', 'r1', 'r2', 'r3'] ![51 chars]y 3'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+"step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']"
+
++ []
+- ["step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']",
+-  'step 3: 4 records > capacity 3']
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=3, n=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 3: state ['r0', 'r1', 'r2', 'r3'] ![181 chars]r1'"] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+"step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']"
+
++ []
+- ["step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']",
+-  'step 3: 4 records > capacity 3',
+-  "step 4: state ['r1', 'r2', 'r3', 'r4'] != ['r2', 'r3', 'r4']",
+-  'step 4: 4 records > capacity 3',
+-  "step 4: evicted None != 'r1'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=3, n=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 3: state ['r0', 'r1', 'r2', 'r3'] ![311 chars]r2'"] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+"step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']"
+
++ []
+- ["step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']",
+-  'step 3: 4 records > capacity 3',
+-  "step 4: state ['r1', 'r2', 'r3', 'r4'] != ['r2', 'r3', 'r4']",
+-  'step 4: 4 records > capacity 3',
+-  "step 4: evicted None != 'r1'",
+-  "step 5: state ['r2', 'r3', 'r4', 'r5'] != ['r3', 'r4', 'r5']",
+-  'step 5: 4 records > capacity 3',
+-  "step 5: evicted None != 'r2'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=3, n=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 3: state ['r0', 'r1', 'r2', 'r3'] ![441 chars]r3'"] != []
+
+First list contains 11 additional elements.
+First extra element 0:
+"step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']"
+
++ []
+- ["step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']",
+-  'step 3: 4 records > capacity 3',
+-  "step 4: state ['r1', 'r2', 'r3', 'r4'] != ['r2', 'r3', 'r4']",
+-  'step 4: 4 records > capacity 3',
+-  "step 4: evicted None != 'r1'",
+-  "step 5: state ['r2', 'r3', 'r4', 'r5'] != ['r3', 'r4', 'r5']",
+-  'step 5: 4 records > capacity 3',
+-  "step 5: evicted None != 'r2'",
+-  "step 6: state ['r3', 'r4', 'r5', 'r6'] != ['r4', 'r5', 'r6']",
+-  'step 6: 4 records > capacity 3',
+-  "step 6: evicted None != 'r3'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=3, n=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 3: state ['r0', 'r1', 'r2', 'r3'] ![571 chars]r4'"] != []
+
+First list contains 14 additional elements.
+First extra element 0:
+"step 3: state ['r0', 'r1', 'r2', 'r3'] != ['r1', 'r2', 'r3']"
+
+Diff is 665 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=5, n=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 5: state ['r0', 'r1', 'r2', 'r3', '[75 chars]y 5'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+"step 5: state ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'] != ['r1', 'r2', 'r3', 'r4', 'r5']"
+
++ []
+- ["step 5: state ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'] != ['r1', 'r2', 'r3', "
+-  "'r4', 'r5']",
+-  'step 5: 6 records > capacity 5']
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=5, n=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 5: state ['r0', 'r1', 'r2', 'r3', '[229 chars]r1'"] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+"step 5: state ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'] != ['r1', 'r2', 'r3', 'r4', 'r5']"
+
++ []
+- ["step 5: state ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'] != ['r1', 'r2', 'r3', "
+-  "'r4', 'r5']",
+-  'step 5: 6 records > capacity 5',
+-  "step 6: state ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'] != ['r2', 'r3', 'r4', "
+-  "'r5', 'r6']",
+-  'step 6: 6 records > capacity 5',
+-  "step 6: evicted None != 'r1'"]
+
+======================================================================
+FAIL: test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) (capacity=5, n=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 47, in test_invariant_holds_for_many_lengths_and_capacities
+    self.assertEqual(invariant_violations(inputs, trace, final, capacity), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["step 5: state ['r0', 'r1', 'r2', 'r3', '[383 chars]r2'"] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+"step 5: state ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'] != ['r1', 'r2', 'r3', 'r4', 'r5']"
+
++ []
+- ["step 5: state ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'] != ['r1', 'r2', 'r3', "
+-  "'r4', 'r5']",
+-  'step 5: 6 records > capacity 5',
+-  "step 6: state ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'] != ['r2', 'r3', 'r4', "
+-  "'r5', 'r6']",
+-  'step 6: 6 records > capacity 5',
+-  "step 6: evicted None != 'r1'",
+-  "step 7: state ['r2', 'r3', 'r4', 'r5', 'r6', 'r7'] != ['r3', 'r4', 'r5', "
+-  "'r6', 'r7']",
+-  'step 7: 6 records > capacity 5',
+-  "step 7: evicted None != 'r2'"]
+
+======================================================================
+FAIL: test_trace_of_fixture (test_example.TraceTests.test_trace_of_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/3p/0ndnzq6j34z02f7cjjvtl3400000gn/T/tmp5vmrono9/lab/test_example.py", line 36, in test_trace_of_fixture
+    self.assertEqual([s.state for s in trace],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("A",), ("A", "B"), ("A", "B", "C"), ("B", "C", "D")])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('A',), ('A', 'B'), ('A', 'B', 'C'), ('A', 'B', 'C', 'D')] != [('A',), ('A', 'B'), ('A', 'B', 'C'), ('B', 'C', 'D')]
+
+First differing element 3:
+('A', 'B', 'C', 'D')
+('B', 'C', 'D')
+
+- [('A',), ('A', 'B'), ('A', 'B', 'C'), ('A', 'B', 'C', 'D')]
+?                                        -----
+
++ [('A',), ('A', 'B'), ('A', 'B', 'C'), ('B', 'C', 'D')]
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+FAILED (failures=23)

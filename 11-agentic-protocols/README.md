@@ -167,6 +167,15 @@ Consider our travel booking website again, but this time, it's powered by NLWeb.
 
 Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.
 
+## Applied lab: bounded context before an A2A hand-off
+
+[Applied lab R17-T044](./applied-labs/r17-t044/README.md) models the context an Agent Executor might pass to a remote agent. It keeps at most three conversation records in arrival order and hands callers a copy. It records the state after every step and tests an invariant that links each step's state to the final output. **Simulation only:** no MCP or A2A server, network or model; Python 3 standard library.
+
+- Fixture: add `A, B, C, D` → states `[A]`, `[A, B]`, `[A, B, C]`, `[B, C, D]`; a caller changing its copy leaves memory at `[B, C, D]`.
+- Run: `python3 11-agentic-protocols/applied-labs/r17-t044/example.py` (ends with `invariant holds: True` and `all cases agree`).
+- Check: `python3 -m unittest discover -s 11-agentic-protocols/applied-labs/r17-t044 -p "test_*.py"` (9 tests, `OK`).
+- Limits: messages are strings counted one by one (not tokens), and nothing is serialised or sent.
+
 ## Resources
 
 - [MCP for Beginners](https://aka.ms/mcp-for-beginners)  

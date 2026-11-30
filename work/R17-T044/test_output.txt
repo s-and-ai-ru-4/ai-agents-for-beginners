@@ -1,0 +1,14 @@
+test_a_b_c_d_retains_b_c_d (test_example.ContractTests.test_a_b_c_d_retains_b_c_d) ... ok
+test_mutating_returned_list_does_not_change_memory (test_example.ContractTests.test_mutating_returned_list_does_not_change_memory) ... ok
+test_invalid_capacity (test_example.FailureTests.test_invalid_capacity) ... ok
+test_overfull_state_detected (test_example.InvariantCatchesErrors.test_overfull_state_detected) ... ok
+test_wrong_final_output_detected (test_example.InvariantCatchesErrors.test_wrong_final_output_detected) ... ok
+test_wrong_intermediate_state_detected (test_example.InvariantCatchesErrors.test_wrong_intermediate_state_detected) ... ok
+test_empty_input_gives_empty_trace_and_output (test_example.TraceTests.test_empty_input_gives_empty_trace_and_output) ... ok
+test_invariant_holds_for_many_lengths_and_capacities (test_example.TraceTests.test_invariant_holds_for_many_lengths_and_capacities) ... ok
+test_trace_of_fixture (test_example.TraceTests.test_trace_of_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
