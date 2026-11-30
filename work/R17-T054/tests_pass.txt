@@ -1,0 +1,16 @@
+test_q1_predict_output (test_example.TestAppliedQuestions) ... ok
+test_q2_diagnose_failure (test_example.TestAppliedQuestions) ... ok
+test_q3_boundary_policy (test_example.TestAppliedQuestions) ... ok
+test_wrong_expected_result_fails_suite (test_example.TestDeliberateFailure) ... ok
+test_bad_input_type (test_example.TestPlan) ... ok
+test_cycle_rejected (test_example.TestPlan) ... ok
+test_order_respects_dependencies (test_example.TestPlan) ... ok
+test_order_table (test_example.TestPlan) ... ok
+test_self_dependency_is_cycle (test_example.TestPlan) ... ok
+test_unknown_dependency_reported_by_task_id (test_example.TestPlan) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.047s
+
+OK
+exit code: 0

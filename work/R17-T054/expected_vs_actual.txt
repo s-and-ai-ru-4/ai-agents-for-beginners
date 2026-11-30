@@ -1,0 +1,6 @@
+PASS | input={'A': [], 'B': ['A'], 'C': ['B']} | expected=['A', 'B', 'C'] | actual=['A', 'B', 'C']
+PASS | input={'C': ['B'], 'B': ['A'], 'A': []} | expected=['A', 'B', 'C'] | actual=['A', 'B', 'C']
+PASS | input={'A': [], 'B': [], 'C': ['A', 'B']} | expected=['A', 'B', 'C'] | actual=['A', 'B', 'C']
+PASS | input={'B': [], 'A': []} | expected=['A', 'B'] | actual=['A', 'B']
+PASS | input={} | expected=[] | actual=[]
+PASS | input={'A': ['B', 'B'], 'B': []} | expected=['B', 'A'] | actual=['B', 'A']

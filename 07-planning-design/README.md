@@ -277,3 +277,14 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Next Lesson
 
 [Multi-Agent Design Pattern](../08-multi-agent/README.md)
+
+
+### Applied example: validating a dependency plan (R17-T054)
+
+A local, simulated example that validates and topologically orders a small task plan,
+rejecting cycles and unknown dependencies, with three applied questions:
+[applied-labs/r17-t054](./applied-labs/r17-t054/README.md)
+
+- Run: `python3 07-planning-design/applied-labs/r17-t054/example.py`
+- Fixture: A (no deps), B depends on A, C depends on B gives order A, B, C; A→B→A is rejected; an unknown dependency is reported by task ID.
+- Scope: validation and ordering only; nothing is executed and nothing here reflects real agent or model behavior.

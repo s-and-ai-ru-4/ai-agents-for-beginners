@@ -1,0 +1,30 @@
+test_q1_predict_output (test_example.TestAppliedQuestions) ... ok
+test_q2_diagnose_failure (test_example.TestAppliedQuestions) ... ok
+test_q3_boundary_policy (test_example.TestAppliedQuestions) ... ok
+test_wrong_expected_result_fails_suite (test_example.TestDeliberateFailure) ... skipped 'meta-test: avoid recursion'
+test_bad_input_type (test_example.TestPlan) ... ok
+test_cycle_rejected (test_example.TestPlan) ... ok
+test_order_respects_dependencies (test_example.TestPlan) ... ok
+test_order_table (test_example.TestPlan) ... test_self_dependency_is_cycle (test_example.TestPlan) ... ok
+test_unknown_dependency_reported_by_task_id (test_example.TestPlan) ... ok
+
+======================================================================
+FAIL: test_order_table (test_example.TestPlan) (plan={'A': [], 'B': ['A'], 'C': ['B']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hasratmarwaha/ai-agents-for-beginners/07-planning-design/applied-labs/r17-t054/test_example.py", line 29, in test_order_table
+    self.assertEqual(validate_plan(plan), expected)
+AssertionError: Lists differ: ['A', 'B', 'C'] != ['A', 'C', 'B']
+
+First differing element 1:
+'B'
+'C'
+
+- ['A', 'B', 'C']
++ ['A', 'C', 'B']
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (failures=1, skipped=1)
+exit code: 1

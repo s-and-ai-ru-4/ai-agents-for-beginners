@@ -1,0 +1,23 @@
+test_wrong_expected_result_fails_suite (test_example.TestDeliberateFailure) ... skipped 'meta-test: avoid recursion'
+test_ambiguity_logs_chosen_rule (test_example.TestRouting) ... ok
+test_direct_matches_independent_reference (test_example.TestRouting) ... ok
+test_expected_table (test_example.TestRouting) ... test_failure_non_string_input (test_example.TestRouting) ... ok
+
+======================================================================
+FAIL: test_expected_table (test_example.TestRouting) (text='calculate 2 + 3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hasratmarwaha/ai-agents-for-beginners/02-explore-agentic-frameworks/applied-labs/r17-t052/test_example.py", line 47, in test_expected_table
+    self.assertEqual(actual, output)
+AssertionError: 'calculator: 5' != 'calculator: 6'
+- calculator: 5
+?             ^
++ calculator: 6
+?             ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=1, skipped=1)
+exit code: 1
