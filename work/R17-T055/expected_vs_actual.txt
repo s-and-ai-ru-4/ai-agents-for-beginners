@@ -1,0 +1,8 @@
+PASS | input=(confidence=0.8, evidence=2) | expected=(answer, thresholds_met) | actual=(answer, thresholds_met)
+PASS | input=(confidence=0.95, evidence=5) | expected=(answer, thresholds_met) | actual=(answer, thresholds_met)
+PASS | input=(confidence=1.0, evidence=2) | expected=(answer, thresholds_met) | actual=(answer, thresholds_met)
+PASS | input=(confidence=0.79, evidence=2) | expected=(review, low_confidence) | actual=(review, low_confidence)
+PASS | input=(confidence=0.9, evidence=1) | expected=(review, insufficient_evidence) | actual=(review, insufficient_evidence)
+PASS | input=(confidence=0.79, evidence=1) | expected=(review, low_confidence+insufficient_evidence) | actual=(review, low_confidence+insufficient_evidence)
+PASS | input=(confidence=0.9, evidence=0) | expected=(review, insufficient_evidence) | actual=(review, insufficient_evidence)
+PASS | input=(confidence=0.0, evidence=2) | expected=(review, low_confidence) | actual=(review, low_confidence)

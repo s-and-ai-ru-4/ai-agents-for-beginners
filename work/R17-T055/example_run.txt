@@ -1,0 +1,12 @@
+high             -> Decision(action='answer', reason='thresholds_met', confidence=0.92, evidence_count=3)
+exact_threshold  -> Decision(action='answer', reason='thresholds_met', confidence=0.8, evidence_count=2)
+just_below       -> Decision(action='review', reason='low_confidence', confidence=0.79, evidence_count=2)
+one_evidence     -> Decision(action='review', reason='insufficient_evidence', confidence=0.95, evidence_count=1)
+out_of_range     -> REJECTED: confidence 1.2 outside 0..1
+unknown_query    -> Decision(action='review', reason='service_unavailable', confidence=None, evidence_count=0)
+This mock does NOT establish:
+ - Real confidence calibration: a real model's 0.9 need not mean 90% correct.
+ - Evidence quality: counting items says nothing about relevance or correctness.
+ - Latency, timeouts, rate limits, retries and cost of a real service.
+ - Authentication, outages, and response-schema changes in a real service.
+ - Non-determinism: a real service may return different values for the same query.

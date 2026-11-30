@@ -1432,3 +1432,14 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Next Lesson
 
 [AI Agents in Production](../10-ai-agents-production/README.md)
+
+### Applied example: confidence-gated escalation (R17-T055)
+
+A local, simulated example that routes a result to `answer` or `review` using
+confidence and evidence-count thresholds, with the external service behind a
+callable interface and a deterministic offline adapter:
+[applied-labs/r17-t055](./applied-labs/r17-t055/README.md)
+
+- Run: `python3 09-metacognition/applied-labs/r17-t055/example.py`
+- Fixture: confidence 0.8 with 2 evidence items answers; 0.79 or one evidence item goes to review; confidence outside 0..1 is rejected.
+- Scope: the adapter is a mock. It does not establish real-service calibration, evidence quality, latency, outages or non-determinism.
