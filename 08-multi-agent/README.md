@@ -177,6 +177,23 @@ When is a single agent usually the better choice?
 
 [Solution quiz](./solution/solution-quiz.md)
 
+## Applied Lab: Dependency-Plan Validation (R17-T057)
+
+- Lab guide & code: [Applied Lab README](./applied-labs/r17-t057/README.md) · [example.py](./applied-labs/r17-t057/example.py) · [test_example.py](./applied-labs/r17-t057/test_example.py)
+- **What it demonstrates:** Extending multi-agent coordination and workflow graphs (`WorkflowBuilder`), this local example validates a task dependency graph before any agent runs—checking missing dependencies before ordering, detecting dependency cycles, and computing a deterministic topological execution order.
+- **Prerequisites:** Python 3.12+ standard library and a local checkout only (no API keys, LLM calls, model downloads, GPU, or external services).
+- **Simulated behavior & scope limits:** This is a local dependency-plan validation demonstration (`simulated: true`), **not** a real multi-agent execution system. Agent names in fixtures are illustrative labels only.
+- **Worked example & expected output:**
+  - Valid chain (`A` → `B` depends on `A` → `C` depends on `B`): outputs `execution_order: ["A", "B", "C"]` (`A -> B -> C`).
+  - Cycle (`A` depends on `B`, `B` depends on `A`): rejected (`exit 1`) with `error_type: "cycle_detected"` and cycle `A -> B -> A`.
+  - Missing dependency (`A` has no dependencies, `B` depends on unknown `X`): rejected (`exit 1`) with `error_type: "missing_dependency"` naming task `B` and missing dependency `X`.
+- **Exact commands to run & verify:**
+
+  ```bash
+  python3 08-multi-agent/applied-labs/r17-t057/example.py --fixture valid_chain
+  python3 -m unittest discover -s 08-multi-agent/applied-labs/r17-t057 -p "test_*.py"
+  ```
+
 ## Summary
 
 In this lesson, we've looked at the multi-agent design pattern, including the scenarios where multi-agents are applicable, the advantages of using multi-agents over a singular agent, the building blocks of implementing the multi-agent design pattern, and how to have visibility into how the multiple agents are interacting with each other.
