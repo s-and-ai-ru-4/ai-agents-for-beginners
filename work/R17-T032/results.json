@@ -1,0 +1,128 @@
+{
+  "max_steps": 3,
+  "fixtures": {
+    "normal": [
+      "inspect",
+      "answer",
+      "stop"
+    ],
+    "endless": "itertools.repeat(\"inspect\")",
+    "stop_early": [
+      "stop",
+      "inspect",
+      "answer"
+    ],
+    "exhausted": [
+      "inspect",
+      "answer"
+    ]
+  },
+  "expected_vs_actual": {
+    "normal": {
+      "expected": {
+        "status": "stopped",
+        "steps": 3,
+        "trace": [
+          "inspect",
+          "answer",
+          "stop"
+        ],
+        "tool_calls": [
+          "inspect",
+          "answer"
+        ]
+      },
+      "actual": {
+        "status": "stopped",
+        "steps": 3,
+        "trace": [
+          "inspect",
+          "answer",
+          "stop"
+        ],
+        "tool_calls": [
+          "inspect",
+          "answer"
+        ]
+      },
+      "match": true
+    },
+    "endless": {
+      "expected": {
+        "status": "budget_exceeded",
+        "steps": 3,
+        "trace": [
+          "inspect",
+          "inspect",
+          "inspect"
+        ],
+        "tool_calls": [
+          "inspect",
+          "inspect",
+          "inspect"
+        ]
+      },
+      "actual": {
+        "status": "budget_exceeded",
+        "steps": 3,
+        "trace": [
+          "inspect",
+          "inspect",
+          "inspect"
+        ],
+        "tool_calls": [
+          "inspect",
+          "inspect",
+          "inspect"
+        ]
+      },
+      "match": true
+    },
+    "stop_early": {
+      "expected": {
+        "status": "stopped",
+        "steps": 1,
+        "trace": [
+          "stop"
+        ],
+        "tool_calls": []
+      },
+      "actual": {
+        "status": "stopped",
+        "steps": 1,
+        "trace": [
+          "stop"
+        ],
+        "tool_calls": []
+      },
+      "match": true
+    },
+    "exhausted": {
+      "expected": {
+        "status": "plan_exhausted",
+        "steps": 2,
+        "trace": [
+          "inspect",
+          "answer"
+        ],
+        "tool_calls": [
+          "inspect",
+          "answer"
+        ]
+      },
+      "actual": {
+        "status": "plan_exhausted",
+        "steps": 2,
+        "trace": [
+          "inspect",
+          "answer"
+        ],
+        "tool_calls": [
+          "inspect",
+          "answer"
+        ]
+      },
+      "match": true
+    }
+  }
+}

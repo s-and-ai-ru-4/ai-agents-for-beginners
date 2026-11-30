@@ -1,0 +1,11 @@
+test_comparison_catches_deliberate_off_by_one_and_post_stop_bugs (test_example.BoundedAgentLoopTests.test_comparison_catches_deliberate_off_by_one_and_post_stop_bugs) ... ok
+test_direct_implementation_matches_expected_table_for_all_fixtures (test_example.BoundedAgentLoopTests.test_direct_implementation_matches_expected_table_for_all_fixtures) ... ok
+test_endless_plan_stops_at_budget_without_extra_pull (test_example.BoundedAgentLoopTests.test_endless_plan_stops_at_budget_without_extra_pull) ... ok
+test_no_tool_called_after_stop (test_example.BoundedAgentLoopTests.test_no_tool_called_after_stop) ... ok
+test_normal_plan_stops_within_budget (test_example.BoundedAgentLoopTests.test_normal_plan_stops_within_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+EXIT_CODE=0
