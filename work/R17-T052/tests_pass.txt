@@ -1,0 +1,11 @@
+test_wrong_expected_result_fails_suite (test_example.TestDeliberateFailure) ... ok
+test_ambiguity_logs_chosen_rule (test_example.TestRouting) ... ok
+test_direct_matches_independent_reference (test_example.TestRouting) ... ok
+test_expected_table (test_example.TestRouting) ... ok
+test_failure_non_string_input (test_example.TestRouting) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.030s
+
+OK
+exit code: 0
