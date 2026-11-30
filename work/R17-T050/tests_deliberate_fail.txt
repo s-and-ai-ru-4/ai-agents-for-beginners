@@ -1,0 +1,31 @@
+test_concept_map_covers_every_public_input_and_output (test_example.TestConcept) ... ok
+test_example_invocation_output (test_example.TestConcept) ... ok
+test_decision_table (test_example.TestDecide) ... test_rejects_bad_confidence_types (test_example.TestDecide) ... ok
+test_rejects_bad_evidence_count (test_example.TestDecide) ... ok
+test_rejects_out_of_range_confidence (test_example.TestDecide) ... ok
+test_wrong_expected_result_fails_suite (test_example.TestDeliberateFailure) ... skipped 'meta-test: avoid recursion'
+
+======================================================================
+FAIL: test_decision_table (test_example.TestDecide) (confidence=0.8, evidence=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hasratmarwaha/ai-agents-for-beginners/09-metacognition/applied-labs/r17-t050/test_example.py", line 43, in test_decision_table
+    self.assertEqual((d.action, d.reason), (action, reason))
+AssertionError: Tuples differ: ('answer', 'thresholds_met') != ('review', 'thresholds_met')
+
+First differing element 0:
+'answer'
+'review'
+
+- ('answer', 'thresholds_met')
+?   ^^^ --
+
++ ('review', 'thresholds_met')
+?   ^^^^^
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.036s
+
+FAILED (failures=1, skipped=1)
+exit code: 1

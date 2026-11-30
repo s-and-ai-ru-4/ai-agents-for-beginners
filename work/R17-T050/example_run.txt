@@ -1,0 +1,15 @@
+strong | confidence=0.92 | evidence=3 | answer | thresholds_met
+boundary | confidence=0.80 | evidence=2 | answer | thresholds_met
+just_below | confidence=0.79 | evidence=2 | review | low_confidence
+one_evidence | confidence=0.95 | evidence=1 | review | insufficient_evidence
+both_weak | confidence=0.50 | evidence=0 | review | low_confidence+insufficient_evidence
+invalid | confidence=1.20 | evidence=2 | REJECTED | confidence 1.2 outside 0..1
+
+Concept map:
+  confidence: Uncertainty: the agent's own estimate (0..1) of how likely its answer is right.
+  evidence_count: Evidence sufficiency: how many supporting items back the answer.
+  action: Decision threshold: the outcome of comparing both inputs with their thresholds.
+  answer: Threshold met: the agent is allowed to respond on its own.
+  review: Escalation: the agent recognises its limits and hands off to a human.
+  reason: Self-explanation: why the agent chose that action (a metacognitive trace).
+  ConfidenceRangeError: Input validation: an impossible confidence is a bug, not low confidence.

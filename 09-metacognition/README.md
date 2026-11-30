@@ -1432,3 +1432,14 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Next Lesson
 
 [AI Agents in Production](../10-ai-agents-production/README.md)
+
+
+### Applied example: confidence-gated escalation, concept example (R17-T050)
+
+A minimal local example that routes a result to `answer` or `review` using
+confidence and evidence-count thresholds, with each input and output mapped to
+the lesson concept: [applied-labs/r17-t050](./applied-labs/r17-t050/README.md)
+
+- Run: `python3 09-metacognition/applied-labs/r17-t050/example.py`
+- Fixture: confidence 0.8 with 2 evidence items answers; 0.79 or one evidence item goes to review; confidence outside 0..1 is rejected.
+- Scope: a simulation. Confidence and evidence counts are plain inputs; nothing here reflects real model behavior.
