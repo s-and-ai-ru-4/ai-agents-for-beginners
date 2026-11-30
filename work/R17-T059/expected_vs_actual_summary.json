@@ -1,0 +1,41 @@
+[
+  {
+    "config_name": "strict_fallback_on_ambiguity",
+    "expected_correct": 9,
+    "actual_correct": 9,
+    "expected_incorrect": 4,
+    "actual_incorrect": 4,
+    "expected_fallback": 9,
+    "actual_fallback": 9,
+    "expected_ambiguous_resolved_to_support": 0,
+    "actual_ambiguous_resolved_to_support": 0,
+    "elapsed_ms": 0.1993,
+    "all_expected_matched": true
+  },
+  {
+    "config_name": "strict_priority",
+    "expected_correct": 11,
+    "actual_correct": 11,
+    "expected_incorrect": 2,
+    "actual_incorrect": 2,
+    "expected_fallback": 7,
+    "actual_fallback": 7,
+    "expected_ambiguous_resolved_to_support": 2,
+    "actual_ambiguous_resolved_to_support": 2,
+    "elapsed_ms": 0.0955,
+    "all_expected_matched": true
+  },
+  {
+    "config_name": "expanded_priority",
+    "expected_correct": 12,
+    "actual_correct": 12,
+    "expected_incorrect": 1,
+    "actual_incorrect": 1,
+    "expected_fallback": 4,
+    "actual_fallback": 4,
+    "expected_ambiguous_resolved_to_support": 2,
+    "actual_ambiguous_resolved_to_support": 2,
+    "elapsed_ms": 0.1198,
+    "all_expected_matched": true
+  }
+]

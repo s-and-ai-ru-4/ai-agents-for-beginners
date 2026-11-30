@@ -1,0 +1,49 @@
+{
+  "configurations": {
+    "strict_fallback_on_ambiguity": {
+      "support_keywords": ["help"],
+      "calculator_keywords": ["calculate"],
+      "ambiguity_policy": "fallback",
+      "expected_correct_count": 9,
+      "expected_incorrect_count": 4,
+      "expected_fallback_count": 9,
+      "expected_ambiguous_count": 2,
+      "expected_ambiguous_resolved_to_support": 0
+    },
+    "strict_priority": {
+      "support_keywords": ["help"],
+      "calculator_keywords": ["calculate"],
+      "ambiguity_policy": "priority_support",
+      "expected_correct_count": 11,
+      "expected_incorrect_count": 2,
+      "expected_fallback_count": 7,
+      "expected_ambiguous_count": 2,
+      "expected_ambiguous_resolved_to_support": 2
+    },
+    "expanded_priority": {
+      "support_keywords": ["help", "assist", "support"],
+      "calculator_keywords": ["calculate", "compute", "sum"],
+      "ambiguity_policy": "priority_support",
+      "expected_correct_count": 12,
+      "expected_incorrect_count": 1,
+      "expected_fallback_count": 4,
+      "expected_ambiguous_count": 2,
+      "expected_ambiguous_resolved_to_support": 2
+    }
+  },
+  "dataset": [
+    {"id": "normal_help", "category": "normal", "input": "I need help resetting my password.", "expected_handler": "support"},
+    {"id": "normal_calculate", "category": "normal", "input": "Please calculate 25 * 4.", "expected_handler": "calculator"},
+    {"id": "case_insensitive_help", "category": "case_insensitive", "input": "HELP! My account is locked.", "expected_handler": "support"},
+    {"id": "case_insensitive_calculate", "category": "case_insensitive", "input": "CALCULATE the tax on 100.", "expected_handler": "calculator"},
+    {"id": "ambiguous_help_first", "category": "ambiguous", "input": "Can you help me calculate the travel cost?", "expected_handler": "support"},
+    {"id": "ambiguous_calculate_first", "category": "ambiguous", "input": "Calculate the travel cost and help me review it.", "expected_handler": "support"},
+    {"id": "unknown_weather", "category": "unknown", "input": "What is the weather forecast today?", "expected_handler": "fallback"},
+    {"id": "boundary_substring_helpful", "category": "boundary_whole_word", "input": "That guide was helpful, thank you.", "expected_handler": "fallback"},
+    {"id": "boundary_substring_recalculate", "category": "boundary_whole_word", "input": "We may recalculate using a calculator later.", "expected_handler": "fallback"},
+    {"id": "boundary_empty_whitespace", "category": "boundary_empty", "input": "   \n\t", "expected_handler": "fallback"},
+    {"id": "paraphrase_assist", "category": "paraphrase", "input": "Please assist me with my workspace setup.", "expected_handler": "support"},
+    {"id": "paraphrase_compute", "category": "paraphrase", "input": "Compute 18 + 24 for the invoice.", "expected_handler": "calculator"},
+    {"id": "false_positive_polysemy", "category": "boundary_polysemy", "input": "Does this browser support offline mode?", "expected_handler": "fallback"}
+  ]
+}

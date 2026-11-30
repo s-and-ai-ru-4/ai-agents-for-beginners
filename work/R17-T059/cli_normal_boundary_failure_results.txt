@@ -1,0 +1,107 @@
+=== Case 1 (Normal / Ambiguous Example Invocation from README) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t059/example.py --input "Can you help me calculate the travel cost?"
+INFO:r17_t059.router:config=strict_priority rule=help->support handler=support priority=1 ambiguous=True matched=help->support,calculate->calculator
+{
+  "config_name": "strict_priority",
+  "input": "Can you help me calculate the travel cost?",
+  "normalized_input": "can you help me calculate the travel cost?",
+  "matched_intents": [
+    "support",
+    "calculator"
+  ],
+  "matched_rules": [
+    "help->support",
+    "calculate->calculator"
+  ],
+  "selected_rule": "help->support",
+  "selected_handler": "support",
+  "priority": 1,
+  "ambiguity_policy": "priority_support",
+  "ambiguous": true,
+  "reason": "Ambiguous input matched ['help->support', 'calculate->calculator']; resolved by priority rule support (1) > calculator (2) > fallback (99), selecting 'help->support'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED support handler] Support stub accepted request: 'can you help me calculate the travel cost?' (no LLM or live helpdesk invoked)."
+}
+EXIT_CODE=0
+
+=== Case 2 (Normal / Calculate) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t059/example.py --input "Please calculate 25 * 4."
+INFO:r17_t059.router:config=strict_priority rule=calculate->calculator handler=calculator priority=2 ambiguous=False matched=calculate->calculator
+{
+  "config_name": "strict_priority",
+  "input": "Please calculate 25 * 4.",
+  "normalized_input": "please calculate 25 * 4.",
+  "matched_intents": [
+    "calculator"
+  ],
+  "matched_rules": [
+    "calculate->calculator"
+  ],
+  "selected_rule": "calculate->calculator",
+  "selected_handler": "calculator",
+  "priority": 2,
+  "ambiguity_policy": "priority_support",
+  "ambiguous": false,
+  "reason": "Matched whole-word keyword 'calculate'; selected rule 'calculate->calculator' (priority 2) and handler 'calculator'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED calculator handler] Calculator stub accepted request: 'please calculate 25 * 4.' (no expression evaluator or LLM invoked)."
+}
+EXIT_CODE=0
+
+=== Case 3 (Boundary / Whole-word Non-match: helpful) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t059/example.py --input "That guide was helpful, thank you."
+INFO:r17_t059.router:config=strict_priority rule=default->fallback handler=fallback priority=99 ambiguous=False matched=none
+{
+  "config_name": "strict_priority",
+  "input": "That guide was helpful, thank you.",
+  "normalized_input": "that guide was helpful, thank you.",
+  "matched_intents": [],
+  "matched_rules": [],
+  "selected_rule": "default->fallback",
+  "selected_handler": "fallback",
+  "priority": 99,
+  "ambiguity_policy": "priority_support",
+  "ambiguous": false,
+  "reason": "No configured whole-word keyword matched; routed via 'default->fallback' (priority 99) to handler 'fallback'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: 'that guide was helpful, thank you.' (no LLM or live service invoked)."
+}
+EXIT_CODE=0
+
+=== Case 4 (Boundary / Empty String) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t059/example.py --input ""
+INFO:r17_t059.router:config=strict_priority rule=empty_input->fallback handler=fallback priority=99 ambiguous=False matched=none
+{
+  "config_name": "strict_priority",
+  "input": "",
+  "normalized_input": "",
+  "matched_intents": [],
+  "matched_rules": [],
+  "selected_rule": "empty_input->fallback",
+  "selected_handler": "fallback",
+  "priority": 99,
+  "ambiguity_policy": "priority_support",
+  "ambiguous": false,
+  "reason": "Input is empty or whitespace-only; routed via 'empty_input->fallback' (priority 99) to handler 'fallback'.",
+  "simulated": true,
+  "simulated_response": "[SIMULATED fallback handler] Fallback stub handled unrouted request: '<empty>' (no LLM or live service invoked)."
+}
+EXIT_CODE=0
+
+=== Case 5 (Failure / Invalid CLI Config Name) ===
+$ python3 03-agentic-design-patterns/applied-labs/r17-t059/example.py --config unknown_cfg
+usage: example.py [-h] [--input REQUEST_TEXT]
+                  [--config {strict_fallback_on_ambiguity,strict_priority,expanded_priority}]
+example.py: error: argument --config: invalid choice: 'unknown_cfg' (choose from 'strict_fallback_on_ambiguity', 'strict_priority', 'expanded_priority')
+EXIT_CODE=2
+
+=== Case 6 (Failure / Malformed Non-string Input) ===
+$ python3 -c 'import sys; sys.path.insert(0, "03-agentic-design-patterns/applied-labs/r17-t059"); import example; example.route_request(None)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.insert(0, "03-agentic-design-patterns/applied-labs/r17-t059"); import example; example.route_request(None)
+                                                                                                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/avigarg/ai-agents-for-beginners/03-agentic-design-patterns/applied-labs/r17-t059/example.py", line 195, in route_request
+    raise TypeError("request_text must be a str")
+TypeError: request_text must be a str
+EXIT_CODE=1

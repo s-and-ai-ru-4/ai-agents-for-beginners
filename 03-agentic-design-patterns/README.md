@@ -91,6 +91,27 @@ Imagine you are designing a Travel Agent, here is how you could think about usin
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
+### Applied Lab: Agent-Component Routing Evaluation Experiment (R17-T059)
+
+- Lab guide & code: [Applied Lab README](./applied-labs/r17-t059/README.md) · [example.py](./applied-labs/r17-t059/example.py) · [test_example.py](./applied-labs/r17-t059/test_example.py)
+- **What it demonstrates:** A Python 3 standard-library deterministic routing evaluation extending Lesson 03's transparency, ambiguity, and component-boundary principles. Routes requests (`help` → `support`, `calculate` → `calculator`, unknown/empty/non-word substrings → `fallback`), resolves ambiguous dual-keyword inputs by documented priority (`support (1) > calculator (2) > fallback (99)`), logs the selected rule, emits an auditable decision record, and compares three controlled configurations (`strict_fallback_on_ambiguity`, `strict_priority`, `expanded_priority`) across a fixed 13-case local dataset.
+- **Prerequisites:** Python 3.12+ standard library and a local checkout only (no LLM, API keys, model downloads, GPU, or external services).
+- **Simulated scope & limitations:** All handlers and evaluation metrics come from a local deterministic mock/simulation (`simulated: true`); this is **not** a deployed AI agent or LLM and makes no real-world accuracy claim.
+- **Example invocation & expected output:**
+
+  ```bash
+  python3 03-agentic-design-patterns/applied-labs/r17-t059/example.py --input "Can you help me calculate the travel cost?"
+  ```
+
+  Produces `selected_rule="help->support"`, `selected_handler="support"`, `priority=1`, `ambiguous=true`, `simulated=true`, and logs `INFO:r17_t059.router:config=strict_priority rule=help->support handler=support priority=1 ambiguous=True matched=help->support,calculate->calculator`.
+
+- **Run the 3-config evaluation & unit tests:**
+
+  ```bash
+  python3 03-agentic-design-patterns/applied-labs/r17-t059/example.py
+  python3 -m unittest discover -s 03-agentic-design-patterns/applied-labs/r17-t059 -p "test_*.py"
+  ```
+
 
 ## Got More Questions about AI Agentic Design Patterns?
 

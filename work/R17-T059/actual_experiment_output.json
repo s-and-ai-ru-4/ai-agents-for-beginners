@@ -1,0 +1,468 @@
+{
+  "dataset_size": 13,
+  "configurations_compared": 3,
+  "results": [
+    {
+      "config_name": "strict_fallback_on_ambiguity",
+      "description": "Whole-word single keywords ('help', 'calculate'); routes ambiguous dual-intent inputs conservatively to fallback.",
+      "support_keywords": [
+        "help"
+      ],
+      "calculator_keywords": [
+        "calculate"
+      ],
+      "ambiguity_policy": "fallback",
+      "total_cases": 13,
+      "correct_count": 9,
+      "incorrect_count": 4,
+      "fixture_correctness_pct": 69.2,
+      "fallback_count": 9,
+      "ambiguous_count": 2,
+      "ambiguous_resolved_to_support": 0,
+      "elapsed_ms": 0.1993,
+      "cases": [
+        {
+          "id": "normal_help",
+          "category": "normal",
+          "input": "I need help resetting my password.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "normal_calculate",
+          "category": "normal",
+          "input": "Please calculate 25 * 4.",
+          "expected_handler": "calculator",
+          "actual_handler": "calculator",
+          "selected_rule": "calculate->calculator",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "case_insensitive_help",
+          "category": "case_insensitive",
+          "input": "HELP! My account is locked.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "case_insensitive_calculate",
+          "category": "case_insensitive",
+          "input": "CALCULATE the tax on 100.",
+          "expected_handler": "calculator",
+          "actual_handler": "calculator",
+          "selected_rule": "calculate->calculator",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "ambiguous_help_first",
+          "category": "ambiguous",
+          "input": "Can you help me calculate the travel cost?",
+          "expected_handler": "support",
+          "actual_handler": "fallback",
+          "selected_rule": "ambiguous->fallback",
+          "ambiguous": true,
+          "correct": false
+        },
+        {
+          "id": "ambiguous_calculate_first",
+          "category": "ambiguous",
+          "input": "Calculate the travel cost and help me review it.",
+          "expected_handler": "support",
+          "actual_handler": "fallback",
+          "selected_rule": "ambiguous->fallback",
+          "ambiguous": true,
+          "correct": false
+        },
+        {
+          "id": "unknown_weather",
+          "category": "unknown",
+          "input": "What is the weather forecast today?",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_substring_helpful",
+          "category": "boundary_whole_word",
+          "input": "That guide was helpful, thank you.",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_substring_recalculate",
+          "category": "boundary_whole_word",
+          "input": "We may recalculate using a calculator later.",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_empty_whitespace",
+          "category": "boundary_empty",
+          "input": "   \n\t",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "empty_input->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "paraphrase_assist",
+          "category": "paraphrase",
+          "input": "Please assist me with my workspace setup.",
+          "expected_handler": "support",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": false
+        },
+        {
+          "id": "paraphrase_compute",
+          "category": "paraphrase",
+          "input": "Compute 18 + 24 for the invoice.",
+          "expected_handler": "calculator",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": false
+        },
+        {
+          "id": "false_positive_polysemy",
+          "category": "boundary_polysemy",
+          "input": "Does this browser support offline mode?",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        }
+      ],
+      "simulated": true
+    },
+    {
+      "config_name": "strict_priority",
+      "description": "Default contract: whole-word single keywords ('help', 'calculate') with priority rule support (1) > calculator (2) > fallback (99).",
+      "support_keywords": [
+        "help"
+      ],
+      "calculator_keywords": [
+        "calculate"
+      ],
+      "ambiguity_policy": "priority_support",
+      "total_cases": 13,
+      "correct_count": 11,
+      "incorrect_count": 2,
+      "fixture_correctness_pct": 84.6,
+      "fallback_count": 7,
+      "ambiguous_count": 2,
+      "ambiguous_resolved_to_support": 2,
+      "elapsed_ms": 0.0955,
+      "cases": [
+        {
+          "id": "normal_help",
+          "category": "normal",
+          "input": "I need help resetting my password.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "normal_calculate",
+          "category": "normal",
+          "input": "Please calculate 25 * 4.",
+          "expected_handler": "calculator",
+          "actual_handler": "calculator",
+          "selected_rule": "calculate->calculator",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "case_insensitive_help",
+          "category": "case_insensitive",
+          "input": "HELP! My account is locked.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "case_insensitive_calculate",
+          "category": "case_insensitive",
+          "input": "CALCULATE the tax on 100.",
+          "expected_handler": "calculator",
+          "actual_handler": "calculator",
+          "selected_rule": "calculate->calculator",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "ambiguous_help_first",
+          "category": "ambiguous",
+          "input": "Can you help me calculate the travel cost?",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": true,
+          "correct": true
+        },
+        {
+          "id": "ambiguous_calculate_first",
+          "category": "ambiguous",
+          "input": "Calculate the travel cost and help me review it.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": true,
+          "correct": true
+        },
+        {
+          "id": "unknown_weather",
+          "category": "unknown",
+          "input": "What is the weather forecast today?",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_substring_helpful",
+          "category": "boundary_whole_word",
+          "input": "That guide was helpful, thank you.",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_substring_recalculate",
+          "category": "boundary_whole_word",
+          "input": "We may recalculate using a calculator later.",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_empty_whitespace",
+          "category": "boundary_empty",
+          "input": "   \n\t",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "empty_input->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "paraphrase_assist",
+          "category": "paraphrase",
+          "input": "Please assist me with my workspace setup.",
+          "expected_handler": "support",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": false
+        },
+        {
+          "id": "paraphrase_compute",
+          "category": "paraphrase",
+          "input": "Compute 18 + 24 for the invoice.",
+          "expected_handler": "calculator",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": false
+        },
+        {
+          "id": "false_positive_polysemy",
+          "category": "boundary_polysemy",
+          "input": "Does this browser support offline mode?",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        }
+      ],
+      "simulated": true
+    },
+    {
+      "config_name": "expanded_priority",
+      "description": "Whole-word expanded keywords (support: help/assist/support; calculator: calculate/compute/sum) with support > calculator priority.",
+      "support_keywords": [
+        "help",
+        "assist",
+        "support"
+      ],
+      "calculator_keywords": [
+        "calculate",
+        "compute",
+        "sum"
+      ],
+      "ambiguity_policy": "priority_support",
+      "total_cases": 13,
+      "correct_count": 12,
+      "incorrect_count": 1,
+      "fixture_correctness_pct": 92.3,
+      "fallback_count": 4,
+      "ambiguous_count": 2,
+      "ambiguous_resolved_to_support": 2,
+      "elapsed_ms": 0.1198,
+      "cases": [
+        {
+          "id": "normal_help",
+          "category": "normal",
+          "input": "I need help resetting my password.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "normal_calculate",
+          "category": "normal",
+          "input": "Please calculate 25 * 4.",
+          "expected_handler": "calculator",
+          "actual_handler": "calculator",
+          "selected_rule": "calculate->calculator",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "case_insensitive_help",
+          "category": "case_insensitive",
+          "input": "HELP! My account is locked.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "case_insensitive_calculate",
+          "category": "case_insensitive",
+          "input": "CALCULATE the tax on 100.",
+          "expected_handler": "calculator",
+          "actual_handler": "calculator",
+          "selected_rule": "calculate->calculator",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "ambiguous_help_first",
+          "category": "ambiguous",
+          "input": "Can you help me calculate the travel cost?",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": true,
+          "correct": true
+        },
+        {
+          "id": "ambiguous_calculate_first",
+          "category": "ambiguous",
+          "input": "Calculate the travel cost and help me review it.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "help->support",
+          "ambiguous": true,
+          "correct": true
+        },
+        {
+          "id": "unknown_weather",
+          "category": "unknown",
+          "input": "What is the weather forecast today?",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_substring_helpful",
+          "category": "boundary_whole_word",
+          "input": "That guide was helpful, thank you.",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_substring_recalculate",
+          "category": "boundary_whole_word",
+          "input": "We may recalculate using a calculator later.",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "default->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "boundary_empty_whitespace",
+          "category": "boundary_empty",
+          "input": "   \n\t",
+          "expected_handler": "fallback",
+          "actual_handler": "fallback",
+          "selected_rule": "empty_input->fallback",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "paraphrase_assist",
+          "category": "paraphrase",
+          "input": "Please assist me with my workspace setup.",
+          "expected_handler": "support",
+          "actual_handler": "support",
+          "selected_rule": "assist->support",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "paraphrase_compute",
+          "category": "paraphrase",
+          "input": "Compute 18 + 24 for the invoice.",
+          "expected_handler": "calculator",
+          "actual_handler": "calculator",
+          "selected_rule": "compute->calculator",
+          "ambiguous": false,
+          "correct": true
+        },
+        {
+          "id": "false_positive_polysemy",
+          "category": "boundary_polysemy",
+          "input": "Does this browser support offline mode?",
+          "expected_handler": "fallback",
+          "actual_handler": "support",
+          "selected_rule": "support->support",
+          "ambiguous": false,
+          "correct": false
+        }
+      ],
+      "simulated": true
+    }
+  ],
+  "simulated": true,
+  "simulation_note": "Local deterministic evaluation experiment only; percentages measure match against this fixed 13-case fixture, not real-world AI accuracy."
+}
