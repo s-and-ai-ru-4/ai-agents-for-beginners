@@ -1,0 +1,8 @@
+=== Python Version ===
+Python 3.14.7
+=== Git Version ===
+git version 2.54.0 (Apple Git-157)
+=== Current Branch ===
+student/2601010083/R17-T059
+=== Platform ===
+Darwin arm64
