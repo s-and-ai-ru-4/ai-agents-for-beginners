@@ -1,0 +1,41 @@
+{
+  "sample_action": {
+    "action_id": "act-001",
+    "action_name": "book_flight",
+    "arguments": {
+      "origin": "SYD",
+      "destination": "LAX",
+      "flight": "QF11",
+      "seats": 2
+    }
+  },
+  "reordered_action": {
+    "arguments": {
+      "seats": 2,
+      "flight": "QF11",
+      "destination": "LAX",
+      "origin": "SYD"
+    },
+    "action_name": "book_flight",
+    "action_id": "act-001"
+  },
+  "expected_canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+  "expected_sha256_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+  "tampered_action": {
+    "action_id": "act-001",
+    "action_name": "book_flight",
+    "arguments": {
+      "origin": "SYD",
+      "destination": "LAX",
+      "flight": "QF11",
+      "seats": 3
+    }
+  },
+  "expected_tampered_recalculated_digest": "sha256:6cec7193e2a98f141ed9fcabe084af23836fd3301f76b6313ca9ae4061892084",
+  "expected_tampered_valid": false,
+  "recovery_invalid_input": {
+    "action_name": "book_flight"
+  },
+  "expected_recovery_error_code": "invalid_arguments",
+  "expected_recovered_successfully": true
+}
