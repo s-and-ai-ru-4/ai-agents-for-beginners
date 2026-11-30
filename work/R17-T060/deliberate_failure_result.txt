@@ -1,0 +1,29 @@
+=== Deliberate Failure Demonstration: Wrong Expected Digest ===
+test_boundary_cases_optional_action_id_empty_args_and_utf8 (__main__.TestDeliberateWrongExpectedDigest.test_boundary_cases_optional_action_id_empty_args_and_utf8) ... ok
+test_changed_argument_invalidates_verification (__main__.TestDeliberateWrongExpectedDigest.test_changed_argument_invalidates_verification) ... ok
+test_concept_demo_and_cli_flows (__main__.TestDeliberateWrongExpectedDigest.test_concept_demo_and_cli_flows) ... ok
+test_deliberate_wrong_expected_digest_fails (__main__.TestDeliberateWrongExpectedDigest.test_deliberate_wrong_expected_digest_fails) ... FAIL
+test_empty_and_invalid_input_types_rejected (__main__.TestDeliberateWrongExpectedDigest.test_empty_and_invalid_input_types_rejected) ... ok
+test_malformed_receipt_rejected (__main__.TestDeliberateWrongExpectedDigest.test_malformed_receipt_rejected) ... ok
+test_missing_digest_rejected (__main__.TestDeliberateWrongExpectedDigest.test_missing_digest_rejected) ... ok
+test_recovery_after_invalid_input (__main__.TestDeliberateWrongExpectedDigest.test_recovery_after_invalid_input) ... ok
+test_reordered_keys_preserve_digest (__main__.TestDeliberateWrongExpectedDigest.test_reordered_keys_preserve_digest) ... ok
+test_valid_receipt_creation_and_verification (__main__.TestDeliberateWrongExpectedDigest.test_valid_receipt_creation_and_verification) ... ok
+
+======================================================================
+FAIL: test_deliberate_wrong_expected_digest_fails (__main__.TestDeliberateWrongExpectedDigest.test_deliberate_wrong_expected_digest_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 10, in test_deliberate_wrong_expected_digest_fails
+    self.assertEqual(receipt["sha256_digest"], "sha256:" + "0" * 64)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f' != 'sha256:0000000000000000000000000000000000000000000000000000000000000000'
+- sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f
++ sha256:0000000000000000000000000000000000000000000000000000000000000000
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.012s
+
+FAILED (failures=1)
+EXIT_CODE=1

@@ -374,6 +374,27 @@ Open `code_samples/18-signed-receipts.ipynb` and complete all four sections:
 
 **Stretch challenge 2:** SHA-256-hash two of your receipts together (concatenate their canonical bytes in a deterministic order) and embed the resulting digest as a new field on a third receipt before signing it. Verify that all three receipts still round-trip. You have just built a one-step inclusion proof: anyone holding the third receipt can prove the first two existed at the time it was signed, without needing to reveal their contents. This is the pattern that selective-disclosure receipts use at scale (Merkle commitments, RFC 6962).
 
+### Applied Lab: Tamper-Evident Action Receipt Concept Example (R17-T060)
+
+- Lab guide & code: [Applied Lab README](./applied-labs/r17-t060/README.md) · [example.py](./applied-labs/r17-t060/example.py) · [test_example.py](./applied-labs/r17-t060/test_example.py)
+- **What it demonstrates:** A minimal Python 3 standard-library concept example (`json`, `hashlib`, `hmac`) modeling Lesson 18's `book_flight` tool-call receipt: deterministic canonical JSON serialization (preserving digests when keys reorder), SHA-256 integrity verification (failing when arguments such as `seats` are tampered), clear error rejection, and recovery after correcting invalid input.
+- **Prerequisites:** Python 3.12+ standard library and a local checkout only (no PyNaCl, API keys, model downloads, GPU, or external services).
+- **Simulated scope & security boundary:** This is a local simulation/mock (`simulated: true`), **not** a production security system or real booking service. A bare SHA-256 hash detects content changes only when compared against a trusted digest; it is **not** a digital signature and does **not** prove who created the receipt.
+- **Example invocation & expected output:**
+
+  ```bash
+  python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --action-json '{"action_id": "act-001", "action_name": "book_flight", "arguments": {"origin": "SYD", "destination": "LAX", "flight": "QF11", "seats": 2}}'
+  ```
+
+  Canonicalizes to `{"action_id":"act-001","action_name":"book_flight","arguments":{"destination":"LAX","flight":"QF11","origin":"SYD","seats":2}}` with `sha256_digest` = `sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f` (preserved under reordered keys; rejected if `seats` changes to `3`).
+
+- **Run concept demo & unit tests:**
+
+  ```bash
+  python3 18-securing-ai-agents/applied-labs/r17-t060/example.py
+  python3 -m unittest discover -s 18-securing-ai-agents/applied-labs/r17-t060 -p "test_*.py"
+  ```
+
 ## Conclusion
 
 Cryptographic receipts give AI agents an audit trail that is:

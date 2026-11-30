@@ -1,0 +1,258 @@
+=== Case 1 (Normal / Full Concept Demo) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py
+{
+  "original_receipt": {
+    "receipt_type": "concept.action_receipt.sha256.v1",
+    "action_record": {
+      "action_name": "book_flight",
+      "arguments": {
+        "origin": "SYD",
+        "destination": "LAX",
+        "flight": "QF11",
+        "seats": 2
+      },
+      "action_id": "act-001"
+    },
+    "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+    "sha256_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "lesson_concept": "Canonical JSON serialization + SHA-256 content integrity check (not an authenticated signature).",
+    "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+    "simulated": true,
+    "simulation_note": "Local runnable concept simulation only; no real external action, API, LLM, or production security boundary is executed."
+  },
+  "original_verification": {
+    "valid": true,
+    "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+    "recalculated_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "receipt_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "trusted_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "matches_receipt_digest": true,
+    "matches_trusted_digest": true,
+    "reason": "Recalculated SHA-256 digest matches canonical action integrity.",
+    "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+    "simulated": true
+  },
+  "reordered_receipt": {
+    "receipt_type": "concept.action_receipt.sha256.v1",
+    "action_record": {
+      "action_name": "book_flight",
+      "arguments": {
+        "seats": 2,
+        "flight": "QF11",
+        "destination": "LAX",
+        "origin": "SYD"
+      },
+      "action_id": "act-001"
+    },
+    "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+    "sha256_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "lesson_concept": "Canonical JSON serialization + SHA-256 content integrity check (not an authenticated signature).",
+    "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+    "simulated": true,
+    "simulation_note": "Local runnable concept simulation only; no real external action, API, LLM, or production security boundary is executed."
+  },
+  "reordered_verification": {
+    "valid": true,
+    "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+    "recalculated_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "receipt_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "trusted_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "matches_receipt_digest": true,
+    "matches_trusted_digest": true,
+    "reason": "Recalculated SHA-256 digest matches canonical action integrity.",
+    "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+    "simulated": true
+  },
+  "reordered_digest_preserved": true,
+  "tampered_verification": {
+    "valid": false,
+    "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":3}}",
+    "recalculated_digest": "sha256:6cec7193e2a98f141ed9fcabe084af23836fd3301f76b6313ca9ae4061892084",
+    "receipt_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "trusted_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+    "matches_receipt_digest": false,
+    "matches_trusted_digest": false,
+    "reason": "Tampering detected: recalculated SHA-256 digest does not match receipt['sha256_digest'].",
+    "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+    "simulated": true
+  },
+  "recovery_demonstration": {
+    "initial_rejected_error": {
+      "valid": false,
+      "error_code": "invalid_arguments",
+      "message": "Action record must define 'arguments' as a JSON object/mapping.",
+      "details": {
+        "received_type": "NoneType"
+      },
+      "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+      "simulated": true
+    },
+    "recovered_receipt": {
+      "receipt_type": "concept.action_receipt.sha256.v1",
+      "action_record": {
+        "action_name": "book_flight",
+        "arguments": {
+          "origin": "SYD",
+          "destination": "LAX",
+          "flight": "QF11",
+          "seats": 2
+        },
+        "action_id": "act-001"
+      },
+      "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+      "sha256_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+      "lesson_concept": "Canonical JSON serialization + SHA-256 content integrity check (not an authenticated signature).",
+      "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+      "simulated": true,
+      "simulation_note": "Local runnable concept simulation only; no real external action, API, LLM, or production security boundary is executed."
+    },
+    "recovered_verification": {
+      "valid": true,
+      "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+      "recalculated_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+      "receipt_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+      "trusted_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+      "matches_receipt_digest": true,
+      "matches_trusted_digest": true,
+      "reason": "Recalculated SHA-256 digest matches canonical action integrity.",
+      "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+      "simulated": true
+    },
+    "recovered_successfully": true,
+    "simulated": true
+  },
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true,
+  "simulation_note": "Local runnable concept simulation only; no real external action, API, LLM, or production security boundary is executed."
+}
+EXIT_CODE=0
+
+=== Case 2 (Normal / Create Receipt) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --action-json '{"action_id": "act-001", "action_name": "book_flight", "arguments": {"origin": "SYD", "destination": "LAX", "flight": "QF11", "seats": 2}}'
+{
+  "receipt_type": "concept.action_receipt.sha256.v1",
+  "action_record": {
+    "action_name": "book_flight",
+    "arguments": {
+      "origin": "SYD",
+      "destination": "LAX",
+      "flight": "QF11",
+      "seats": 2
+    },
+    "action_id": "act-001"
+  },
+  "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+  "sha256_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+  "lesson_concept": "Canonical JSON serialization + SHA-256 content integrity check (not an authenticated signature).",
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true,
+  "simulation_note": "Local runnable concept simulation only; no real external action, API, LLM, or production security boundary is executed."
+}
+EXIT_CODE=0
+
+=== Case 3 (Boundary / Reordered Keys Verify Against Trusted Digest) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --verify-json '{"action_record": {"arguments": {"seats": 2, "flight": "QF11", "destination": "LAX", "origin": "SYD"}, "action_name": "book_flight", "action_id": "act-001"}, "sha256_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f"}' --trusted-digest 'sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f'
+{
+  "valid": true,
+  "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+  "recalculated_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+  "receipt_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+  "trusted_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+  "matches_receipt_digest": true,
+  "matches_trusted_digest": true,
+  "reason": "Recalculated SHA-256 digest matches canonical action integrity.",
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true
+}
+EXIT_CODE=0
+
+=== Case 4 (Boundary / Optional action_id Omitted & Empty arguments) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --action-json '{"action_name": "ping", "arguments": {}}'
+{
+  "receipt_type": "concept.action_receipt.sha256.v1",
+  "action_record": {
+    "action_name": "ping",
+    "arguments": {}
+  },
+  "canonical_json": "{\"action_name\":\"ping\",\"arguments\":{}}",
+  "sha256_digest": "sha256:394180d716e1a1b62bfa9fd2a4adb0c325be1f9b0474d25fbc7d157b96ca3096",
+  "lesson_concept": "Canonical JSON serialization + SHA-256 content integrity check (not an authenticated signature).",
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true,
+  "simulation_note": "Local runnable concept simulation only; no real external action, API, LLM, or production security boundary is executed."
+}
+EXIT_CODE=0
+
+=== Case 5 (Failure / Tampered seats: 2 -> 3) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --verify-json '{"action_record": {"action_id": "act-001", "action_name": "book_flight", "arguments": {"origin": "SYD", "destination": "LAX", "flight": "QF11", "seats": 3}}, "sha256_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f"}'
+{
+  "valid": false,
+  "canonical_json": "{\"action_id\":\"act-001\",\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":3}}",
+  "recalculated_digest": "sha256:6cec7193e2a98f141ed9fcabe084af23836fd3301f76b6313ca9ae4061892084",
+  "receipt_digest": "sha256:05ba3fdd211e1fcc80c330264b928466e4445aa3efe1c3a160e7f062a6eceb4f",
+  "trusted_digest": null,
+  "matches_receipt_digest": false,
+  "matches_trusted_digest": true,
+  "reason": "Tampering detected: recalculated SHA-256 digest does not match receipt['sha256_digest'].",
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true
+}
+EXIT_CODE=1
+
+=== Case 6 (Failure / Empty Action Record) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --action-json '{}'
+{
+  "valid": false,
+  "error_code": "empty_action_record",
+  "message": "Action record must not be empty; required fields are 'action_name' and 'arguments'.",
+  "details": {
+    "required_fields": [
+      "action_name",
+      "arguments"
+    ]
+  },
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true
+}
+EXIT_CODE=1
+
+=== Case 7 (Failure / Missing arguments -> Recovery) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --action-json '{"action_name": "book_flight"}'
+{
+  "valid": false,
+  "error_code": "invalid_arguments",
+  "message": "Action record must define 'arguments' as a JSON object/mapping.",
+  "details": {
+    "received_type": "NoneType"
+  },
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true
+}
+EXIT_CODE=1
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --action-json '{"action_name": "book_flight", "arguments": {"origin": "SYD", "destination": "LAX", "flight": "QF11", "seats": 2}}'
+{
+  "receipt_type": "concept.action_receipt.sha256.v1",
+  "action_record": {
+    "action_name": "book_flight",
+    "arguments": {
+      "origin": "SYD",
+      "destination": "LAX",
+      "flight": "QF11",
+      "seats": 2
+    }
+  },
+  "canonical_json": "{\"action_name\":\"book_flight\",\"arguments\":{\"destination\":\"LAX\",\"flight\":\"QF11\",\"origin\":\"SYD\",\"seats\":2}}",
+  "sha256_digest": "sha256:b53d65ec924b52e6d9512bbef55988a2caf1b5836850bcc7f1f220c8ac0cda6c",
+  "lesson_concept": "Canonical JSON serialization + SHA-256 content integrity check (not an authenticated signature).",
+  "security_warning": "SHA-256 detects content changes when compared against a trusted digest only; a hash alone is NOT a digital signature, does NOT authenticate who created the receipt, and can be recomputed by an attacker who modifies both the action and the stored digest.",
+  "simulated": true,
+  "simulation_note": "Local runnable concept simulation only; no real external action, API, LLM, or production security boundary is executed."
+}
+EXIT_CODE=0
+
+=== Case 8 (Failure / Conflicting CLI Flags) ===
+$ python3 18-securing-ai-agents/applied-labs/r17-t060/example.py --action-json '{}' --verify-json '{}'
+usage: example.py [-h] [--action-json ACTION_JSON] [--verify-json VERIFY_JSON]
+                  [--trusted-digest TRUSTED_DIGEST]
+example.py: error: Provide either --action-json or --verify-json, not both.
+EXIT_CODE=2

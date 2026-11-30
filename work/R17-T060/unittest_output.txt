@@ -1,0 +1,24 @@
+$ python3 -m unittest discover -s 18-securing-ai-agents/applied-labs/r17-t060 -p "test_*.py"
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK
+EXIT_CODE=0
+
+$ python3 -m unittest discover -s 18-securing-ai-agents/applied-labs/r17-t060 -p "test_*.py" -v
+test_boundary_cases_optional_action_id_empty_args_and_utf8 (test_example.TestActionReceiptConcept.test_boundary_cases_optional_action_id_empty_args_and_utf8) ... ok
+test_changed_argument_invalidates_verification (test_example.TestActionReceiptConcept.test_changed_argument_invalidates_verification) ... ok
+test_concept_demo_and_cli_flows (test_example.TestActionReceiptConcept.test_concept_demo_and_cli_flows) ... ok
+test_empty_and_invalid_input_types_rejected (test_example.TestActionReceiptConcept.test_empty_and_invalid_input_types_rejected) ... ok
+test_malformed_receipt_rejected (test_example.TestActionReceiptConcept.test_malformed_receipt_rejected) ... ok
+test_missing_digest_rejected (test_example.TestActionReceiptConcept.test_missing_digest_rejected) ... ok
+test_recovery_after_invalid_input (test_example.TestActionReceiptConcept.test_recovery_after_invalid_input) ... ok
+test_reordered_keys_preserve_digest (test_example.TestActionReceiptConcept.test_reordered_keys_preserve_digest) ... ok
+test_valid_receipt_creation_and_verification (test_example.TestActionReceiptConcept.test_valid_receipt_creation_and_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.011s
+
+OK
+EXIT_CODE=0
