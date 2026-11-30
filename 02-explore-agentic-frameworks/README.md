@@ -408,3 +408,13 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Next Lesson
 
 [Understanding Agentic Design Patterns](../03-agentic-design-patterns/README.md)
+
+
+### Applied example: routing requests to components (R17-T052)
+
+A local, simulated example of rule-based routing with a fallback handler and an
+auditable decision record: [applied-labs/r17-t052](./applied-labs/r17-t052/README.md)
+
+- Run: `python3 02-explore-agentic-frameworks/applied-labs/r17-t052/example.py`
+- Example: `help me calculate 2 + 3` matches two rules; priority picks `help_keyword` → `support`.
+- Scope: handlers are mocks and routing is keyword-based; it does not reflect real model behavior.
