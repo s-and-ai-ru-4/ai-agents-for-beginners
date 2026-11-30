@@ -1,0 +1,4 @@
+fixture: {'A': [], 'B': ['A'], 'C': ['B']}
+order: ['A', 'B', 'C']
+cycle: CycleError: cycle detected: A -> B -> A
+unknown dependency: UnknownDependencyError: unknown dependency: B -> Z
