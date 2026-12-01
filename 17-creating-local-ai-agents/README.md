@@ -291,6 +291,31 @@ Your submission should:
 
 Then write a short paragraph on **what you would move to the cloud and what you would keep local** for this reviewer, and why. You are assessed on whether the local components are wired together correctly and whether your hybrid reasoning is sound — not on model quality.
 
+## Applied lab R17-T030: model-manifest selection (scenario assessment)
+
+> **Note (Simulated / Invented Teaching Fixtures):** [applied-labs/r17-t030/example.py](./applied-labs/r17-t030/example.py) ([lab guide](./applied-labs/r17-t030/README.md)) uses invented synthetic model manifest fixtures (`A`: `RAM 4` / `context 2048`, `B`: `RAM 8` / `context 4096`). It does not run Foundry Local or any real model, requires no GPU or downloads, and makes no claims about real models, hardware, or cloud performance.
+
+This lab filters a synthetic model manifest by explicit RAM budget and requested context length, explains why excluded models fail (`ram_exceeded` or `context_insufficient`), and evaluates three applied scenario questions (`predict_output`, `diagnose_failure`, `boundary_policy`) with rationales and executable checks. Under budget `RAM 6` and requested `context 1024`, only `A` is admitted.
+
+**Prerequisites:** Python 3 standard library only (no `foundry-local-sdk`, downloads, GPU, or network access).
+
+**Exact commands:**
+
+```bash
+python3 17-creating-local-ai-agents/applied-labs/r17-t030/example.py
+python3 -m unittest discover -s 17-creating-local-ai-agents/applied-labs/r17-t030 -p "test_*.py" -v
+```
+
+**Exact expected output (`example.py`):**
+
+```text
+SIMULATION / MOCK — invented local teaching fixtures, no Foundry Local or real model.
+[selection:RAM6/ctx1024] admitted=['A'] excluded=[('B', ['ram_exceeded: needs 8GB > budget 6GB'])]
+[Q1:predict_output] check_passed=True answer=Admitted: ['A']; Excluded: ['B'] with reason ram_exceeded (8GB > 6GB).
+[Q2:diagnose_failure] check_passed=True answer=A fails context_insufficient (max 2048 < 3072) and B fails ram_exceeded (needs 8GB > 6GB).
+[Q3:boundary_policy] check_passed=True answer=Exact equality is inclusive (admits A at RAM 4 / context 2048), while non-positive budgets or context requests raise ValueError.
+```
+
 ## Summary
 
 In this lesson you built an agent that runs entirely on your own machine:
