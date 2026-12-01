@@ -366,6 +366,36 @@ Write a short paragraph (in a markdown cell) explaining which model-routing rule
 
 ## Summary
 
+## Applied lab R17-T029: trace aggregation evaluation experiment
+
+> **Note (Simulated / Mock Behavior):** [applied-labs/r17-t029/example.py](./applied-labs/r17-t029/example.py) ([lab guide](./applied-labs/r17-t029/README.md)) is a pure-Python local simulation over synthetic trace records. It does not connect to OpenTelemetry, Azure Monitor, or Microsoft Foundry, and makes no claims about real-world model accuracy, hardware, or cloud service performance.
+
+This lab aggregates synthetic trace records by `request_id` to report `duration_ms`, `tool_calls`, and `status` (`"success"`, `"failure"`, or `"incomplete"`) while excluding all prompt contents. Request `A` completes in `12ms` with `2` tool calls, request `B` fails, and missing `end` events (`C`) are marked `"incomplete"` (`duration_ms=None`) rather than `0`. It compares three controlled input sizes (`3`, `30`, and `300` requests) to verify correctness (`correctness_ok=True`, `prompt_leaked=False`) and observe the linear `O(E)` processing vs. `O(R)` retained-summary trade-off.
+
+**Prerequisites:** Python 3 standard library only (no extra packages, Azure credentials, or network access).
+
+**Exact commands:**
+
+```bash
+python3 16-deploying-scalable-agents/applied-labs/r17-t029/example.py
+python3 -m unittest discover -s 16-deploying-scalable-agents/applied-labs/r17-t029 -p "test_*.py" -v
+```
+
+**Exact expected output (`example.py`):**
+
+```text
+SIMULATION / MOCK — synthetic local trace aggregator, no OTel or cloud service.
+[fixture:A] status=success complete=True duration_ms=12 tool_calls=2 has_prompt=False
+[fixture:B] status=failure complete=True duration_ms=9 tool_calls=1 has_prompt=False
+[fixture:C] status=incomplete complete=False duration_ms=None tool_calls=1 has_prompt=False
+Experiment (3 controlled input sizes):
+[small_3_requests] requests=3 events=9 operations=21 retained_records=3 incomplete=1 prompt_leaked=False correctness_ok=True
+[medium_30_requests] requests=30 events=90 operations=210 retained_records=30 incomplete=10 prompt_leaked=False correctness_ok=True
+[large_300_requests] requests=300 events=900 operations=2100 retained_records=300 incomplete=100 prompt_leaked=False correctness_ok=True
+```
+
+## Summary
+
 In this lesson you moved an agent from prototype to production with Microsoft Foundry:
 
 - The jump to production is mostly about the **operational skeleton** around the model — hosting, identity, state, failure handling, cost, quality, and trust.

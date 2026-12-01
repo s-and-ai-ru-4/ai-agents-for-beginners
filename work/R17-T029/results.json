@@ -1,0 +1,57 @@
+{
+  "fixture_summaries": {
+    "A": {
+      "request_id": "A",
+      "status": "success",
+      "complete": true,
+      "duration_ms": 12,
+      "tool_calls": 2
+    },
+    "B": {
+      "request_id": "B",
+      "status": "failure",
+      "complete": true,
+      "duration_ms": 9,
+      "tool_calls": 1
+    },
+    "C": {
+      "request_id": "C",
+      "status": "incomplete",
+      "complete": false,
+      "duration_ms": null,
+      "tool_calls": 1
+    }
+  },
+  "experiment": [
+    {
+      "config": "small_3_requests",
+      "correctness_ok": true,
+      "prompt_leaked": false,
+      "incomplete_marked_none": 1,
+      "events_processed": 9,
+      "requests_aggregated": 3,
+      "operations_count": 21,
+      "retained_summary_records": 3
+    },
+    {
+      "config": "medium_30_requests",
+      "correctness_ok": true,
+      "prompt_leaked": false,
+      "incomplete_marked_none": 10,
+      "events_processed": 90,
+      "requests_aggregated": 30,
+      "operations_count": 210,
+      "retained_summary_records": 30
+    },
+    {
+      "config": "large_300_requests",
+      "correctness_ok": true,
+      "prompt_leaked": false,
+      "incomplete_marked_none": 100,
+      "events_processed": 900,
+      "requests_aggregated": 300,
+      "operations_count": 2100,
+      "retained_summary_records": 300
+    }
+  ]
+}
