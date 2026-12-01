@@ -1,0 +1,74 @@
+{
+  "manifest": [
+    {
+      "model_id": "A",
+      "ram_gb": 4,
+      "max_context": 2048
+    },
+    {
+      "model_id": "B",
+      "ram_gb": 8,
+      "max_context": 4096
+    }
+  ],
+  "baseline_run": {
+    "ram_budget_gb": 6,
+    "requested_context": 1024,
+    "admitted": [
+      "A"
+    ],
+    "excluded": [
+      {
+        "model_id": "B",
+        "ram_gb": 8,
+        "max_context": 4096,
+        "reasons": [
+          "ram_exceeded: needs 8GB > budget 6GB"
+        ]
+      }
+    ]
+  },
+  "empty_run": {
+    "ram_budget_gb": 6,
+    "requested_context": 3072,
+    "admitted": [],
+    "excluded": [
+      {
+        "model_id": "A",
+        "ram_gb": 4,
+        "max_context": 2048,
+        "reasons": [
+          "context_insufficient: max 2048 < requested 3072"
+        ]
+      },
+      {
+        "model_id": "B",
+        "ram_gb": 8,
+        "max_context": 4096,
+        "reasons": [
+          "ram_exceeded: needs 8GB > budget 6GB"
+        ]
+      }
+    ]
+  },
+  "applied_questions": [
+    {
+      "id": "Q1",
+      "kind": "predict_output",
+      "answer": "Admitted: ['A']; Excluded: ['B'] with reason ram_exceeded (8GB > 6GB).",
+      "check_passed": true
+    },
+    {
+      "id": "Q2",
+      "kind": "diagnose_failure",
+      "answer": "A fails context_insufficient (max 2048 < 3072) and B fails ram_exceeded (needs 8GB > 6GB).",
+      "check_passed": true
+    },
+    {
+      "id": "Q3",
+      "kind": "boundary_policy",
+      "answer": "Exact equality is inclusive (admits A at RAM 4 / context 2048), while non-positive budgets or context requests raise ValueError.",
+      "check_passed": true
+    }
+  ]
+}

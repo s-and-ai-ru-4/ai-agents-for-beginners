@@ -1,0 +1,10 @@
+test_all_three_applied_question_checks_pass (test_example.ModelManifestSelectionTests.test_all_three_applied_question_checks_pass) ... ok
+test_baseline_ram6_context1024_admits_only_a (test_example.ModelManifestSelectionTests.test_baseline_ram6_context1024_admits_only_a) ... ok
+test_dual_failure_reports_both_reasons_for_single_entry (test_example.ModelManifestSelectionTests.test_dual_failure_reports_both_reasons_for_single_entry) ... ok
+test_exact_boundary_is_admitted_and_non_positive_raises (test_example.ModelManifestSelectionTests.test_exact_boundary_is_admitted_and_non_positive_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+EXIT_CODE=0

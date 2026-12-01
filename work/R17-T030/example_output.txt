@@ -1,0 +1,6 @@
+SIMULATION / MOCK — invented local teaching fixtures, no Foundry Local or real model.
+[selection:RAM6/ctx1024] admitted=['A'] excluded=[('B', ['ram_exceeded: needs 8GB > budget 6GB'])]
+[Q1:predict_output] check_passed=True answer=Admitted: ['A']; Excluded: ['B'] with reason ram_exceeded (8GB > 6GB).
+[Q2:diagnose_failure] check_passed=True answer=A fails context_insufficient (max 2048 < 3072) and B fails ram_exceeded (needs 8GB > 6GB).
+[Q3:boundary_policy] check_passed=True answer=Exact equality is inclusive (admits A at RAM 4 / context 2048), while non-positive budgets or context requests raise ValueError.
+EXIT_CODE=0

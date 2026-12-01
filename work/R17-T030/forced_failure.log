@@ -1,0 +1,30 @@
+test_all_three_applied_question_checks_pass (test_example.ModelManifestSelectionTests.test_all_three_applied_question_checks_pass) ... ok
+test_baseline_ram6_context1024_admits_only_a (test_example.ModelManifestSelectionTests.test_baseline_ram6_context1024_admits_only_a) ... FAIL
+test_dual_failure_reports_both_reasons_for_single_entry (test_example.ModelManifestSelectionTests.test_dual_failure_reports_both_reasons_for_single_entry) ... ok
+test_exact_boundary_is_admitted_and_non_positive_raises (test_example.ModelManifestSelectionTests.test_exact_boundary_is_admitted_and_non_positive_raises) ... ok
+
+======================================================================
+FAIL: test_baseline_ram6_context1024_admits_only_a (test_example.ModelManifestSelectionTests.test_baseline_ram6_context1024_admits_only_a)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yatharthujwal/.gemini/antigravity/scratch/bhaichara/S&Ai/ai-agents-for-beginners/17-creating-local-ai-agents/applied-labs/r17-t030/test_example.py", line 19, in test_baseline_ram6_context1024_admits_only_a
+    self.assertEqual(result["admitted"], ["B"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A'] != ['B']
+
+First differing element 0:
+'A'
+'B'
+
+- ['A']
+?   ^
+
++ ['B']
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=1)
+EXIT_CODE=1
