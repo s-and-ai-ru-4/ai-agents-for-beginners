@@ -1,0 +1,10 @@
+SIMULATION / MOCK — scripted agent, no real model or service.
+MAX_STEPS=3
+[normal] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] recovered_after_error=False
+[endless] status=budget_exceeded steps=3 trace=['inspect', 'inspect', 'inspect'] tool_calls=['inspect', 'inspect', 'inspect'] recovered_after_error=False
+[stop_early] status=stopped steps=1 trace=['stop'] tool_calls=[] recovered_after_error=False
+[missing_plan] status=error recorded_tool_log=[] error=AgentInputError: Missing plan: expected a non-empty iterable of actions, got None.
+[recovery_after_missing] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] recovered_after_error=True
+[invalid_action] status=error recorded_tool_log=['inspect'] error=AgentInputError: Invalid action 'delete_db' at step 2: allowed actions are ('inspect', 'answer', 'stop').
+[recovery_after_invalid_action] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] recovered_after_error=True
+EXIT_CODE=0

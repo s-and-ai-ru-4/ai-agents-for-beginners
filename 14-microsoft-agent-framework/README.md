@@ -430,6 +430,42 @@ A runnable version of this example lives in [code-samples/14-langchain-hosted-ag
 
 Code samples for Microsoft Agent Framework can be found in this repository under `xx-python-agent-framework` and `xx-dotnet-agent-framework` files.
 
+## Applied lab R17-T028: bounded agent loop (failure and recovery)
+
+> **Note (Simulated / Mock Behavior):** [applied-labs/r17-t028/example.py](./applied-labs/r17-t028/example.py) ([lab guide](./applied-labs/r17-t028/README.md)) is a scripted, pure-Python simulation using mock tools. It does not call any LLM, cloud service, or external tool, and makes no claims about real hardware, cloud service behavior, or trained-model performance.
+
+This lab illustrates Lesson 14's step budget, explicit termination, traceability, and error-recovery concepts using a local bounded agent loop (`MAX_STEPS = 3`). It exercises missing/invalid inputs (`None` plan and unknown action `"delete_db"`), explains the validation error via `AgentInputError`, isolates tool state, and demonstrates clean recovery on the next valid `["inspect", "answer", "stop"]` plan.
+
+**Prerequisites:** Python 3 standard library only (no extra packages, API keys, or network access).
+
+**Fixtures used (`MAX_STEPS = 3`):**
+- `normal`: `["inspect", "answer", "stop"]`
+- `endless`: `itertools.repeat("inspect")`
+- `stop_early`: `["stop", "inspect", "answer"]`
+- `missing_plan`: `None` followed by `recovery_after_missing`: `["inspect", "answer", "stop"]`
+- `invalid_action`: `["inspect", "delete_db", "stop"]` followed by `recovery_after_invalid_action`: `["inspect", "answer", "stop"]`
+
+**Exact commands:**
+
+```bash
+python3 14-microsoft-agent-framework/applied-labs/r17-t028/example.py
+python3 -m unittest discover -s 14-microsoft-agent-framework/applied-labs/r17-t028 -p "test_*.py" -v
+```
+
+**Exact expected output (`example.py`):**
+
+```text
+SIMULATION / MOCK — scripted agent, no real model or service.
+MAX_STEPS=3
+[normal] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] recovered_after_error=False
+[endless] status=budget_exceeded steps=3 trace=['inspect', 'inspect', 'inspect'] tool_calls=['inspect', 'inspect', 'inspect'] recovered_after_error=False
+[stop_early] status=stopped steps=1 trace=['stop'] tool_calls=[] recovered_after_error=False
+[missing_plan] status=error recorded_tool_log=[] error=AgentInputError: Missing plan: expected a non-empty iterable of actions, got None.
+[recovery_after_missing] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] recovered_after_error=True
+[invalid_action] status=error recorded_tool_log=['inspect'] error=AgentInputError: Invalid action 'delete_db' at step 2: allowed actions are ('inspect', 'answer', 'stop').
+[recovery_after_invalid_action] status=stopped steps=3 trace=['inspect', 'answer', 'stop'] tool_calls=['inspect', 'answer'] recovered_after_error=True
+```
+
 ## Got More Questions About Microsoft Agent Framework?
 
 Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.

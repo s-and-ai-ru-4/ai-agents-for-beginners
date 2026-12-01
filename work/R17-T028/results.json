@@ -1,0 +1,121 @@
+{
+  "max_steps": 3,
+  "runs": [
+    {
+      "name": "normal",
+      "status": "stopped",
+      "steps": 3,
+      "trace": [
+        "inspect",
+        "answer",
+        "stop"
+      ],
+      "tool_calls": [
+        "inspect",
+        "answer"
+      ],
+      "recorded_tool_log": [
+        "inspect",
+        "answer"
+      ],
+      "recovered_after_error": false,
+      "error": null
+    },
+    {
+      "name": "endless",
+      "status": "budget_exceeded",
+      "steps": 3,
+      "trace": [
+        "inspect",
+        "inspect",
+        "inspect"
+      ],
+      "tool_calls": [
+        "inspect",
+        "inspect",
+        "inspect"
+      ],
+      "recorded_tool_log": [
+        "inspect",
+        "inspect",
+        "inspect"
+      ],
+      "recovered_after_error": false,
+      "error": null
+    },
+    {
+      "name": "stop_early",
+      "status": "stopped",
+      "steps": 1,
+      "trace": [
+        "stop"
+      ],
+      "tool_calls": [],
+      "recorded_tool_log": [],
+      "recovered_after_error": false,
+      "error": null
+    },
+    {
+      "name": "missing_plan",
+      "status": "error",
+      "steps": 0,
+      "trace": [],
+      "tool_calls": [],
+      "recorded_tool_log": [],
+      "recovered_after_error": false,
+      "error": "AgentInputError: Missing plan: expected a non-empty iterable of actions, got None."
+    },
+    {
+      "name": "recovery_after_missing",
+      "status": "stopped",
+      "steps": 3,
+      "trace": [
+        "inspect",
+        "answer",
+        "stop"
+      ],
+      "tool_calls": [
+        "inspect",
+        "answer"
+      ],
+      "recorded_tool_log": [
+        "inspect",
+        "answer"
+      ],
+      "recovered_after_error": true,
+      "error": null
+    },
+    {
+      "name": "invalid_action",
+      "status": "error",
+      "steps": 0,
+      "trace": [],
+      "tool_calls": [],
+      "recorded_tool_log": [
+        "inspect"
+      ],
+      "recovered_after_error": false,
+      "error": "AgentInputError: Invalid action 'delete_db' at step 2: allowed actions are ('inspect', 'answer', 'stop')."
+    },
+    {
+      "name": "recovery_after_invalid_action",
+      "status": "stopped",
+      "steps": 3,
+      "trace": [
+        "inspect",
+        "answer",
+        "stop"
+      ],
+      "tool_calls": [
+        "inspect",
+        "answer"
+      ],
+      "recorded_tool_log": [
+        "inspect",
+        "answer"
+      ],
+      "recovered_after_error": true,
+      "error": null
+    }
+  ]
+}
