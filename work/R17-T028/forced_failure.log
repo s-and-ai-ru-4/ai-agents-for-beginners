@@ -1,0 +1,20 @@
+test_endless_plan_stops_at_three_steps_without_extra_pull (test_example.BoundedAgentRecoveryTests.test_endless_plan_stops_at_three_steps_without_extra_pull) ... ok
+test_missing_empty_and_invalid_inputs_explain_error (test_example.BoundedAgentRecoveryTests.test_missing_empty_and_invalid_inputs_explain_error) ... ok
+test_no_tool_called_after_stop (test_example.BoundedAgentRecoveryTests.test_no_tool_called_after_stop) ... ok
+test_normal_plan_terminates_cleanly (test_example.BoundedAgentRecoveryTests.test_normal_plan_terminates_cleanly) ... FAIL
+test_recovery_on_next_valid_input_after_failures (test_example.BoundedAgentRecoveryTests.test_recovery_on_next_valid_input_after_failures) ... ok
+
+======================================================================
+FAIL: test_normal_plan_terminates_cleanly (test_example.BoundedAgentRecoveryTests.test_normal_plan_terminates_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/yatharthujwal/.gemini/antigravity/scratch/bhaichara/S&Ai/ai-agents-for-beginners/14-microsoft-agent-framework/applied-labs/r17-t028/test_example.py", line 19, in test_normal_plan_terminates_cleanly
+    self.assertEqual(result["steps"], 99)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 99
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=1)
+EXIT_CODE=1
